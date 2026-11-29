@@ -355,7 +355,6 @@ tbody tr:last-child td{border-bottom:0}
         <select id="month-select"></select>
       </div>
       <div>
-        <!-- ✅ GEÄNDERT: "Jahr" → "Saison" -->
         <label for="year-select">Saison</label>
         <select id="year-select"></select>
       </div>
@@ -400,7 +399,6 @@ tbody tr:last-child td{border-bottom:0}
   <div class="table-scroll">
     <table><thead id="overview-head"></thead><tbody id="overview-body"></tbody></table>
   </div>
-  <!-- ✅ GEÄNDERT: Hinweis auf Saison statt Jahr -->
   <div class="panel-foot">💡 Klicke auf einen Spieler für die gesamte Saisonübersicht.</div>
 </section>
 
@@ -632,6 +630,7 @@ tbody tr:last-child td{border-bottom:0}
     </div>
   </div>
 </div>
+
 <script type="module">
 // ===== FIREBASE IMPORTS =====
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -668,19 +667,12 @@ const monthNamesShort = ['Jan','Feb','Mär','Apr','Mai','Jun',
 const weekday = ['So','Mo','Di','Mi','Do','Fr','Sa'];
 const now = new Date();
 
-// ===== ✅ SAISON LOGIK =====
-// Saison beginnt im Juli (Monat 6)
-// Wenn wir im Juli oder später sind → neue Saison hat begonnen
-// Wenn wir vor Juli sind → wir sind noch in der Saison des Vorjahres
+// ===== SAISON LOGIK =====
 let seasonStartYear = now.getMonth() >= 6 ? now.getFullYear() : now.getFullYear() - 1;
 let seasonEndYear = seasonStartYear + 1;
-
-// month = aktueller Monat (0-11)
-// year = Saison-Startjahr (z.B. 2024 für Saison 2024/25)
 let month = now.getMonth();
 let year = seasonStartYear;
 
-// ===== ✅ SAISON MONATE REIHENFOLGE =====
 // Jul, Aug, Sep, Okt, Nov, Dez, Jan, Feb, Mär, Apr, Mai, Jun
 const seasonMonthOrder = [6,7,8,9,10,11,0,1,2,3,4,5];
 
@@ -846,17 +838,11 @@ function players(){
     );
 }
 
-// ===== ✅ SAISON HILFSFUNKTIONEN =====
-
-// Gibt das richtige Kalenderjahr für einen Saison-Monat zurück
-// Jul(6) - Dez(11) → Saison-Startjahr
-// Jan(0) - Jun(5)  → Saison-Startjahr + 1
+// ===== SAISON HILFSFUNKTIONEN =====
 function yearForMonth(m){
   return m >= 6 ? year : year + 1;
 }
 
-// Gibt alle Tage des aktuell gewählten Monats zurück
-// Berücksichtigt das korrekte Kalenderjahr für den Saison-Monat
 function currentDays(){
   const y = yearForMonth(month);
   return records
@@ -871,7 +857,6 @@ function getRateColor(rate){
   return '#c44d4d';
 }
 
-// ===== ✅ DATUM GRENZEN – SAISONBEWUSST =====
 function setDateBounds(){
   const y = yearForMonth(month);
   const prefix = `${y}-${String(month+1).padStart(2,'0')}`;
@@ -992,10 +977,13 @@ async function handlePinSubmit(){
   }
   const valid = await verifyPin(pin);
   if(valid){
+    // ✅ FIX 1: Aktion VOR dem Schließen merken,
+    // da closePinModal() pendingAction auf null setzt
+    const action = pendingAction;
     setUnlocked();
     closePinModal();
     message('Zugriff gewährt.', true);
-    if(pendingAction) pendingAction();
+    if(action) action();
   } else {
     $('pin-input').classList.add('error');
     $('pin-hint').textContent = 'Falscher PIN.';
@@ -1066,7 +1054,6 @@ function openModal(type, data={}){
     saveBtn.style.display = 'none';
 
   } else {
-    // removeDay
     $('modal-title').textContent = 'Trainingstag entfernen?';
     $('modal-description').textContent = 'Der Tag wird aus dem Raster entfernt.';
     $('modal-content').innerHTML = '';
@@ -1102,15 +1089,12 @@ function openPlayerDetail(playerId, monthFilter){
 
   const statuses = parseStatuses(player);
 
-  // Alle Tage der ganzen Saison holen (Jul–Jun)
   const allSeasonDays = records
     .filter(r => r.record_type === 'day')
     .filter(r => {
-      // Nur Tage die zur aktuellen Saison gehören
       const d = new Date(r.training_date + 'T12:00:00');
       const dYear = d.getFullYear();
       const dMonth = d.getMonth();
-      // Jul-Dez im Startjahr ODER Jan-Jun im Folgejahr
       return (dYear === year && dMonth >= 6) ||
              (dYear === year + 1 && dMonth < 6);
     })
@@ -1118,7 +1102,6 @@ function openPlayerDetail(playerId, monthFilter){
 
   let daysToAnalyze = allSeasonDays;
 
-  // Wenn ein Monat gefiltert wird
   if(monthFilter !== undefined && monthFilter !== null){
     const y = yearForMonth(monthFilter);
     const monthStr = `${y}-${String(monthFilter+1).padStart(2,'0')}`;
@@ -1172,9 +1155,7 @@ function openPlayerDetail(playerId, monthFilter){
   $('pd-rate-bar-fill').style.background =
     `linear-gradient(90deg,${rateColor},#21a67a)`;
 
-  // ===== MONATSÜBERSICHT IM DETAIL =====
   if(monthFilter !== undefined && monthFilter !== null){
-    // Einzelne Tage des Monats anzeigen
     if(daysToAnalyze.length === 0){
       $('pd-monthly-grid').innerHTML =
         '<div style="color:rgba(255,255,255,0.4);grid-column:1/-1;' +
@@ -1201,7 +1182,6 @@ function openPlayerDetail(playerId, monthFilter){
       }).join('');
     }
   } else {
-    // ===== ✅ SAISON-MONATSÜBERSICHT (Jul → Jun) =====
     const monthlyData = [];
     for(const m of seasonMonthOrder){
       const y = yearForMonth(m);
@@ -1247,10 +1227,9 @@ $('player-detail-backdrop').addEventListener('click', e => {
   if(e.target === $('player-detail-backdrop')) closePlayerDetail();
 });
 
-// ===== ✅ RENDER ÜBERSICHT – SAISON (Jul → Jun) =====
+// ===== RENDER ÜBERSICHT – SAISON (Jul → Jun) =====
 function renderOverview(ps){
   try {
-    // Header: Saison-Monate in richtiger Reihenfolge
     let headHtml = '<tr>' +
       '<th class="name-cell" scope="col">Name</th>' +
       '<th class="first-cell" scope="col">Vorname</th>';
@@ -1260,7 +1239,6 @@ function renderOverview(ps){
     headHtml += '<th class="rate-col" scope="col">Saisonquote</th></tr>';
     $('overview-head').innerHTML = headHtml;
 
-    // ✅ Saison-Label statt Jahreszahl
     const seasonLabel = `${year}/${String(year+1).slice(-2)}`;
     $('overview-sub').textContent =
       `Saison ${seasonLabel} · Juli ${year} – Juni ${year+1}`;
@@ -1280,7 +1258,6 @@ function renderOverview(ps){
       const statuses = parseStatuses(p);
       let playerAttended=0, playerDays=0, monthCells='';
 
-      // ✅ Saison-Monate in richtiger Reihenfolge durchgehen
       for(const m of seasonMonthOrder){
         const y = yearForMonth(m);
         const monthStr = `${y}-${String(m+1).padStart(2,'0')}`;
@@ -1350,7 +1327,6 @@ function render(){
     $('attendance-panel').style.display = showAll ? 'none' : '';
     $('training-actions').style.display = showAll ? 'none' : '';
 
-    // ✅ Saison-Label im Monats-Header
     $('period-label').textContent =
       `${months[month]} ${yearForMonth(month)} · ` +
       `Saison ${seasonLabel} · ` +
@@ -1460,10 +1436,16 @@ function renderMatchdayOverview(){
       md.isHome === true ? 'home' : md.isHome === false ? 'away' : 'none';
     const locationLabel =
       md.isHome === true ? 'H' : md.isHome === false ? 'A' : '?';
-    const opponentHtml = md.away
-      ? `<span class="vs-label">vs</span>` +
-        `<span class="opp-name">${escapeHtml(md.away)}</span>`
+
+    // ✅ BONUS: @ für Auswärtsspiele, vs für Heimspiele
+    const opponent = md.isHome === false
+      ? (md.home || md.away)
+      : (md.away || md.home);
+    const opponentHtml = opponent
+      ? `<span class="vs-label">${md.isHome === false ? '@' : 'vs'}</span>` +
+        `<span class="opp-name">${escapeHtml(opponent)}</span>`
       : '<span style="opacity:.4">Kein Gegner</span>';
+
     const infoHtml =
       [md.date, md.time, md.venue].filter(Boolean).join(' · ') ||
       'Noch keine Infos';
@@ -1509,22 +1491,22 @@ function renderNominate(){
         </div>`;
       }).join('');
 }
+
 // ===== INIT =====
 async function init(){
 
-  // ===== ✅ SAISON MONATE DROPDOWN (Jul → Jun) =====
+  // Saison-Monate Dropdown (Jul → Jun)
   for(const m of seasonMonthOrder){
     $('month-select').add(new Option(months[m], m));
   }
   $('month-select').add(new Option('Gesamte Saison', 'all'));
 
-  // ===== ✅ SAISON DROPDOWN statt Jahreszahl =====
+  // Saison Dropdown
   for(let y = now.getFullYear()-3; y <= now.getFullYear()+2; y++){
     const label = `Saison ${y}/${String(y+1).slice(-2)}`;
     $('year-select').add(new Option(label, y));
   }
 
-  // Aktuelle Werte setzen
   $('month-select').value = month;
   $('year-select').value = seasonStartYear;
   year = seasonStartYear;
@@ -1547,7 +1529,7 @@ async function init(){
 
   if(!ready) message('Firebase Verbindung fehlgeschlagen.');
 
-  // ===== ✅ MONAT WECHSEL – SAISONBEWUSST =====
+  // Monat wechseln
   $('month-select').addEventListener('change', e => {
     if(e.target.value === 'all'){
       showAll = true;
@@ -1559,7 +1541,7 @@ async function init(){
     render();
   });
 
-  // ===== ✅ SAISON WECHSEL =====
+  // Saison wechseln
   $('year-select').addEventListener('change', e => {
     year = +e.target.value;
     seasonStartYear = year;
@@ -1568,7 +1550,7 @@ async function init(){
     render();
   });
 
-  // ===== TAG HINZUFÜGEN =====
+  // Tag hinzufügen
   $('add-day').addEventListener('click', () => requireAuth(async () => {
     const date = $('date-input').value;
     if(!date) return message('Bitte ein Datum wählen.');
@@ -1580,18 +1562,18 @@ async function init(){
     );
   }));
 
-  // ===== SPIELER HINZUFÜGEN =====
+  // Spieler hinzufügen
   $('add-player').addEventListener('click', () =>
     requireAuth(() => openModal('player'))
   );
 
-  // ===== MODAL CANCEL =====
+  // Modal Cancel
   $('modal-cancel').addEventListener('click', closeModal);
   $('modal-backdrop').addEventListener('click', e => {
     if(e.target === $('modal-backdrop')) closeModal();
   });
 
-  // ===== MODAL SAVE =====
+  // Modal Save
   $('modal-save').addEventListener('click', () => requireAuth(async () => {
     if(!modalState) return;
 
@@ -1616,10 +1598,9 @@ async function init(){
     }
   }));
 
-  // ===== KLICK DELEGIERUNG =====
+  // Klick-Delegierung
   document.addEventListener('click', e => {
 
-    // Status Button
     const sb = e.target.closest('[data-status-player]');
     if(sb){
       requireAuth(() => {
@@ -1632,7 +1613,6 @@ async function init(){
       return;
     }
 
-    // Spieler bearbeiten
     const ep = e.target.closest('[data-edit-player]');
     if(ep){
       requireAuth(() => {
@@ -1642,24 +1622,24 @@ async function init(){
       return;
     }
 
-    // Tag entfernen
     const rd = e.target.closest('[data-remove-day]');
     if(rd){
       requireAuth(() => openModal('removeDay', {dayId: rd.dataset.removeDay}));
       return;
     }
 
-    // Status wählen
     const so = e.target.closest('[data-choice]');
     if(so && modalState?.type === 'status'){
+      // Status-Daten VOR requireAuth merken (PIN-Modal könnte dazwischenfunken)
+      const choice = so.dataset.choice;
+      const playerId = modalState.player.__backendId;
+      const statusDate = modalState.date;
       requireAuth(async () => {
-        const choice = so.dataset.choice;
-        const player = records.find(
-          r => r.__backendId === modalState.player.__backendId);
+        const player = records.find(r => r.__backendId === playerId);
         if(!player) return;
         const statuses = parseStatuses(player);
-        if(choice === '') delete statuses[modalState.date];
-        else statuses[modalState.date] = choice;
+        if(choice === '') delete statuses[statusDate];
+        else statuses[statusDate] = choice;
         const updated = {...player, statuses_json: JSON.stringify(statuses)};
         enqueue(() => window.dataSdk.update(updated));
         closeModal();
@@ -1667,7 +1647,6 @@ async function init(){
       return;
     }
 
-    // Spieler Detail öffnen
     const nc = e.target.closest('[data-player-id]');
     if(nc){
       const playerId = nc.dataset.playerId;
@@ -1676,7 +1655,6 @@ async function init(){
       return;
     }
 
-    // Matchday Karte klicken
     const mc = e.target.closest('[data-md-index]');
     if(mc){
       openMatchdayDetail(+mc.dataset.mdIndex);
@@ -1684,13 +1662,13 @@ async function init(){
     }
   });
 
-  // ===== LOCK TOGGLE =====
+  // Lock Toggle
   $('lock-toggle').addEventListener('click', () => {
     if(isUnlocked()) lock();
     else openPinModal(() => {});
   });
 
-  // ===== PIN =====
+  // PIN
   $('pin-submit').addEventListener('click', handlePinSubmit);
   $('pin-cancel').addEventListener('click', closePinModal);
   $('pin-backdrop').addEventListener('click', e => {
@@ -1700,12 +1678,12 @@ async function init(){
     if(e.key === 'Enter') handlePinSubmit();
   });
 
-  // ===== INAKTIVITÄT =====
+  // Inaktivität
   document.addEventListener('mousemove', () => {
     if(isUnlocked()) resetInactivityTimer();
   });
 
-  // ===== ESCAPE =====
+  // Escape
   document.addEventListener('keydown', e => {
     if(e.key === 'Escape'){
       closeModal();
@@ -1714,7 +1692,7 @@ async function init(){
     }
   });
 
-  // ===== TABS =====
+  // Tabs
   $('tab-training').addEventListener('click', () => {
     view = 'training';
     document.body.dataset.view = 'training';
@@ -1731,7 +1709,7 @@ async function init(){
     renderMatchdayOverview();
   });
 
-  // ===== MATCHDAY DETAIL ÖFFNEN =====
+  // Matchday Detail öffnen
   function openMatchdayDetail(index){
     currentMatchdayIndex = index;
     const md = matchdays[index];
@@ -1770,7 +1748,7 @@ async function init(){
     iconize();
   }
 
-  // ===== MATCHDAY DETAIL SCHLIEßEN =====
+  // Matchday Detail schließen
   function closeMatchdayDetail(){
     $('matchday-detail').classList.remove('active');
     $('matchday-overview').classList.remove('hidden');
@@ -1780,7 +1758,7 @@ async function init(){
 
   $('back-to-overview').addEventListener('click', closeMatchdayDetail);
 
-  // ===== LOGO UPLOAD =====
+  // Logo Upload
   function fileToBase64(file){
     return new Promise((res, rej) => {
       const r = new FileReader();
@@ -1790,29 +1768,48 @@ async function init(){
     });
   }
 
-  $('m-home-logo').addEventListener('change', async e => {
+  // ✅ FIX 3: Größenlimit 400 KB + PIN-Schutz + Auto-Speichern
+  $('m-home-logo').addEventListener('change', e => {
     const file = e.target.files[0];
     if(!file) return;
-    const b64 = await fileToBase64(file);
-    if(currentMatchdayIndex !== null){
-      matchdays[currentMatchdayIndex].homeLogo = b64;
-      $('home-logo-prev').src = b64;
-      $('home-logo-prev').style.display = 'block';
+    if(file.size > 400*1024){
+      message('Logo zu groß – max. 400 KB.');
+      e.target.value = '';
+      return;
     }
+    requireAuth(async () => {
+      const b64 = await fileToBase64(file);
+      if(currentMatchdayIndex !== null){
+        matchdays[currentMatchdayIndex].homeLogo = b64;
+        $('home-logo-prev').src = b64;
+        $('home-logo-prev').style.display = 'block';
+        await saveMatchdays();
+        message('Logo gespeichert.', true);
+      }
+    });
   });
 
-  $('m-away-logo').addEventListener('change', async e => {
+  $('m-away-logo').addEventListener('change', e => {
     const file = e.target.files[0];
     if(!file) return;
-    const b64 = await fileToBase64(file);
-    if(currentMatchdayIndex !== null){
-      matchdays[currentMatchdayIndex].awayLogo = b64;
-      $('away-logo-prev').src = b64;
-      $('away-logo-prev').style.display = 'block';
+    if(file.size > 400*1024){
+      message('Logo zu groß – max. 400 KB.');
+      e.target.value = '';
+      return;
     }
+    requireAuth(async () => {
+      const b64 = await fileToBase64(file);
+      if(currentMatchdayIndex !== null){
+        matchdays[currentMatchdayIndex].awayLogo = b64;
+        $('away-logo-prev').src = b64;
+        $('away-logo-prev').style.display = 'block';
+        await saveMatchdays();
+        message('Logo gespeichert.', true);
+      }
+    });
   });
 
-  // ===== SPIELTAG SPEICHERN =====
+  // Spieltag speichern
   $('save-match').addEventListener('click', () => requireAuth(() => {
     if(currentMatchdayIndex === null) return;
     const md = matchdays[currentMatchdayIndex];
@@ -1828,21 +1825,25 @@ async function init(){
     renderMatchdayOverview();
   }));
 
-  // ===== NOMINIERUNG ÄNDERN =====
+  // Nominierung ändern
   document.addEventListener('change', e => {
     if(currentMatchdayIndex === null) return;
 
     const chk = e.target.closest('.nom-check');
     if(chk){
+      // ✅ FIX 2: Wunsch-Zustand VOR dem Zurücksetzen merken,
+      // sonst macht die Aktion nach PIN-Eingabe das Gegenteil
+      const wantChecked = chk.checked;
+      if(!isUnlocked()) chk.checked = !wantChecked;
       requireAuth(() => {
         const md = currentMatchday();
         if(!md.nominations) md.nominations = [];
         const id = chk.dataset.nomId;
-        if(chk.checked){
+        if(wantChecked){
           if(!md.nominations.find(n => n.id === id)){
             if(md.nominations.length >= MAX_NOM){
-              chk.checked = false;
               message(`Maximal ${MAX_NOM} Spieler erlaubt.`);
+              renderNominate();
               return;
             }
             md.nominations.push({id, number:''});
@@ -1851,28 +1852,32 @@ async function init(){
           md.nominations = md.nominations.filter(n => n.id !== id);
         }
         renderNominate();
-        message('Änderung vorgenommen – bitte speichern!');
+        // ✅ FIX 4: Auto-Speichern – geht nicht mehr verloren
+        saveMatchdays();
+        message('Nominierung gespeichert.', true);
       });
-      if(!isUnlocked()) chk.checked = !chk.checked;
       return;
     }
 
     const numInp = e.target.closest('.num-input');
     if(numInp){
+      const id = numInp.dataset.numId;
+      const val = numInp.value;
       requireAuth(() => {
         const md = currentMatchday();
         if(!md.nominations) md.nominations = [];
-        const id = numInp.dataset.numId;
         const nom = md.nominations.find(n => n.id === id);
         if(nom){
-          nom.number = numInp.value;
-          message('Änderung vorgenommen – bitte speichern!');
+          nom.number = val;
+          // ✅ FIX 4: Auto-Speichern
+          saveMatchdays();
+          message('Trikotnummer gespeichert.', true);
         }
       });
     }
   });
 
-  // ===== POSTER GENERIEREN =====
+  // Poster generieren
   $('gen-poster').addEventListener('click', () => {
     if(currentMatchdayIndex === null) return;
     const md = currentMatchday();
@@ -1970,7 +1975,7 @@ async function init(){
     message('Kaderliste generiert!', true);
   });
 
-  // ===== POSTER HERUNTERLADEN =====
+  // Poster herunterladen
   $('download-poster').addEventListener('click', async () => {
     const poster = $('poster');
     try {
