@@ -21,10 +21,10 @@ button:disabled{opacity:.5;cursor:wait}
 .shell{max-width:1500px;margin:auto;padding:32px clamp(16px,3vw,48px) 60px}
 .topline{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:27px}
 .brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:17px;letter-spacing:-.5px}
-.brand-icon{width:38px;height:38px;border-radius:12px;background:var(--navy);color:white;display:grid;place-items:center}
+.brand-icon{width:38px;height:38px;border-radius:12px;background:var(--navy);color:white;display:grid;place-items:center;flex:none}
 .brand-icon svg{width:20px;height:20px}
 .top-note{color:var(--muted);font-weight:600;font-size:12px;display:flex;align-items:center;gap:12px}
-.lock-btn{height:34px;padding:0 12px;border-radius:9px;border:1px solid var(--line);background:#fff;color:var(--navy);display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:12px}
+.lock-btn{height:34px;padding:0 12px;border-radius:9px;border:1px solid var(--line);background:#fff;color:var(--navy);display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:12px;flex:none}
 .lock-btn svg{width:14px;height:14px}
 .lock-btn.unlocked{background:#e9f8f1;border-color:#b5e7cd;color:#16845c}
 .lock-btn.locked{background:#fdecec;border-color:#f5c6c6;color:var(--red)}
@@ -45,10 +45,10 @@ body[data-view="kader"] .kader-view{display:block}
 .kader-container{background:linear-gradient(135deg,#0a0f0e 0%,#142b38 50%,#0a0f0e 100%);border-radius:24px;padding:40px;color:#fff;position:relative;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.4)}
 .kader-container::before{content:"";position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle at 30% 20%,rgba(33,166,122,0.15) 0%,transparent 50%),radial-gradient(circle at 70% 80%,rgba(33,166,122,0.1) 0%,transparent 50%);pointer-events:none}
 .kader-container>*{position:relative;z-index:1}
-.matchday-overview-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;padding-bottom:20px;border-bottom:1px solid rgba(255,255,255,0.1)}
+.matchday-overview-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;padding-bottom:20px;border-bottom:1px solid rgba(255,255,255,0.1);gap:16px}
 .matchday-overview-header h2{font-family:"Orbitron",sans-serif;font-size:28px;font-weight:800;letter-spacing:2px;background:linear-gradient(90deg,#fff,#21a67a);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin:0}
 .matchday-overview-header .sub{color:rgba(255,255,255,0.6);font-size:13px;margin-top:4px}
-.matchday-stats{display:flex;gap:16px}
+.matchday-stats{display:flex;gap:16px;flex:none}
 .matchday-stat{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:10px;padding:10px 16px;text-align:center}
 .matchday-stat .stat-num{font-family:"Orbitron",sans-serif;font-size:20px;font-weight:900;color:#21a67a}
 .matchday-stat .stat-label{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,0.5);margin-top:2px}
@@ -59,9 +59,9 @@ body[data-view="kader"] .kader-view{display:block}
 .matchday-card:hover::before{opacity:1}
 .matchday-card.has-data{background:rgba(33,166,122,0.08);border-color:rgba(33,166,122,0.3)}
 .matchday-card.has-data::before{opacity:1}
-.matchday-card .md-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.matchday-card .md-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:6px}
 .matchday-card .md-number{font-family:"Orbitron",sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;color:rgba(255,255,255,0.5);text-transform:uppercase}
-.matchday-card .md-location{font-family:"Orbitron",sans-serif;font-size:11px;font-weight:900;padding:3px 8px;border-radius:6px;letter-spacing:1px}
+.matchday-card .md-location{font-family:"Orbitron",sans-serif;font-size:11px;font-weight:900;padding:3px 8px;border-radius:6px;letter-spacing:1px;flex:none}
 .matchday-card .md-location.home{background:rgba(33,166,122,0.25);color:#6dd5b0;border:1px solid rgba(33,166,122,0.4)}
 .matchday-card .md-location.away{background:rgba(183,119,18,0.25);color:#f4dcad;border:1px solid rgba(183,119,18,0.4)}
 .matchday-card .md-location.none{background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.4);border:1px solid rgba(255,255,255,0.15)}
@@ -75,13 +75,13 @@ body[data-view="kader"] .kader-view{display:block}
 .matchday-detail{display:none}
 .matchday-detail.active{display:block}
 .matchday-overview.hidden{display:none}
-.detail-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;padding-bottom:20px;border-bottom:1px solid rgba(255,255,255,0.1)}
-.detail-header .back-btn{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);color:#fff;padding:10px 18px;border-radius:10px;font-weight:700;display:inline-flex;align-items:center;gap:8px;transition:all 0.2s ease}
+.detail-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;padding-bottom:20px;border-bottom:1px solid rgba(255,255,255,0.1);gap:12px}
+.detail-header .back-btn{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);color:#fff;padding:10px 18px;border-radius:10px;font-weight:700;display:inline-flex;align-items:center;gap:8px;transition:all 0.2s ease;flex:none}
 .detail-header .back-btn:hover{background:rgba(255,255,255,0.15);border-color:rgba(33,166,122,0.4)}
 .detail-header .back-btn svg{width:16px;height:16px}
 .detail-header h2{font-family:"Orbitron",sans-serif;font-size:24px;font-weight:800;letter-spacing:2px;color:#fff;margin:0}
-.detail-header .md-badge{background:linear-gradient(135deg,#21a67a 0%,#1a8a63 100%);color:#fff;padding:8px 16px;border-radius:10px;font-family:"Orbitron",sans-serif;font-size:13px;font-weight:800;letter-spacing:1px}
-.glass-card{background:var(--glass-bg);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--glass-border);border-radius:16px;padding:24px;box-shadow:var(--glass-shadow);transition:all 0.3s ease}
+.detail-header .md-badge{background:linear-gradient(135deg,#21a67a 0%,#1a8a63 100%);color:#fff;padding:8px 16px;border-radius:10px;font-family:"Orbitron",sans-serif;font-size:13px;font-weight:800;letter-spacing:1px;flex:none}
+.glass-card{background:var(--glass-bg);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--glass-border);border-radius:16px;padding:24px;box-shadow:var(--glass-shadow);transition:all 0.3s ease;min-width:0}
 .kader-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:32px}
 .kader-form .fields{grid-template-columns:1fr 1fr;gap:16px}
 .kader-form label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:rgba(255,255,255,0.6);font-weight:700;margin-bottom:8px}
@@ -90,26 +90,26 @@ body[data-view="kader"] .kader-view{display:block}
 .kader-form input::placeholder{color:rgba(255,255,255,0.3)}
 .kader-form select option{background:#142b38;color:#fff}
 .logo-box{display:flex;gap:16px;margin-top:20px}
-.logo-slot{flex:1;background:rgba(255,255,255,0.05);border:2px dashed rgba(255,255,255,0.2);border-radius:12px;padding:16px;text-align:center;transition:all 0.3s ease}
+.logo-slot{flex:1;min-width:0;background:rgba(255,255,255,0.05);border:2px dashed rgba(255,255,255,0.2);border-radius:12px;padding:16px;text-align:center;transition:all 0.3s ease}
 .logo-slot:hover{background:rgba(255,255,255,0.08);border-color:rgba(33,166,122,0.5)}
 .logo-slot label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,0.6);margin-bottom:8px;font-weight:700}
 .logo-slot img{width:64px;height:64px;object-fit:contain;margin:8px auto;display:block;border-radius:8px}
-.logo-slot input[type=file]{width:100%;font-size:11px;color:rgba(255,255,255,0.6)}
+.logo-slot input[type=file]{width:100%;max-width:100%;font-size:11px;color:rgba(255,255,255,0.6)}
 .logo-slot input[type=file]::file-selector-button{background:rgba(33,166,122,0.2);border:1px solid rgba(33,166,122,0.4);color:#21a67a;padding:6px 12px;border-radius:6px;cursor:pointer;font-weight:700;margin-right:8px}
 .glass-btn{height:44px;padding:0 24px;border-radius:10px;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.08);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font-weight:800;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:all 0.3s ease;box-shadow:0 4px 16px rgba(0,0,0,0.2)}
 .glass-btn:hover{background:rgba(255,255,255,0.15);border-color:rgba(255,255,255,0.3);transform:translateY(-2px);box-shadow:0 8px 24px rgba(33,166,122,0.3)}
 .glass-btn.primary{background:linear-gradient(135deg,#21a67a 0%,#1a8a63 100%);border-color:#21a67a;box-shadow:0 4px 16px rgba(33,166,122,0.4)}
 .glass-btn.primary:hover{background:linear-gradient(135deg,#25b885 0%,#1f9a70 100%);box-shadow:0 8px 24px rgba(33,166,122,0.5)}
 .glass-btn svg{width:16px;height:16px}
-.nom-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,0.1)}
+.nom-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,0.1);gap:8px}
 .nom-head label{font-family:"Orbitron",sans-serif;font-size:16px;font-weight:700;letter-spacing:1px;color:#fff;margin:0}
-.nom-head .sub{color:rgba(255,255,255,0.5);font-size:11px;text-transform:uppercase;letter-spacing:1px}
+.nom-head .sub{color:rgba(255,255,255,0.5);font-size:11px;text-transform:uppercase;letter-spacing:1px;flex:none}
 .nom-row{display:flex;align-items:center;gap:12px;padding:12px 16px;margin-bottom:8px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:10px;transition:all 0.3s ease}
 .nom-row:hover{background:rgba(255,255,255,0.08);border-color:rgba(33,166,122,0.3)}
-.nom-row input[type=checkbox]{width:20px;height:20px;accent-color:#21a67a;cursor:pointer}
-.num-input{width:60px;height:36px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.2);border-radius:8px;color:#fff;font-weight:800;font-size:16px;text-align:center}
+.nom-row input[type=checkbox]{width:20px;height:20px;accent-color:#21a67a;cursor:pointer;flex:none}
+.num-input{width:60px;height:36px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.2);border-radius:8px;color:#fff;font-weight:800;font-size:16px;text-align:center;flex:none}
 .num-input:focus{outline:none;border-color:#21a67a;background:rgba(255,255,255,0.12)}
-.nom-name{font-weight:700;color:#fff;flex:1}
+.nom-name{font-weight:700;color:#fff;flex:1;min-width:0}
 .kader-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:32px}
 .poster-stage{padding:0;display:flex;justify-content:center;margin-top:32px}
 .poster{position:relative;width:1080px;max-width:100%;aspect-ratio:1/1;background:linear-gradient(135deg,#0a0f0e 0%,#142b38 50%,#0a0f0e 100%);border-radius:24px;overflow:hidden;font-family:"DM Sans",sans-serif;color:#fff;box-shadow:0 30px 80px rgba(0,0,0,0.6)}
@@ -122,30 +122,31 @@ body[data-view="kader"] .kader-view{display:block}
 .poster .grid-pattern{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.03) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;z-index:2}
 .poster .diag-lines{position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent,transparent 100px,rgba(33,166,122,0.05) 100px,rgba(33,166,122,0.05) 101px);pointer-events:none;z-index:2}
 .poster .content{position:relative;z-index:5;height:100%;display:flex;flex-direction:column;padding:44px 52px}
-.poster .p-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px}
+.poster .p-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px;gap:10px}
 .poster .p-league{font-family:"Orbitron",sans-serif;font-size:22px;font-weight:700;letter-spacing:4px;color:rgba(255,255,255,0.6);text-transform:uppercase}
-.poster .p-trophy{font-size:42px;filter:drop-shadow(0 4px 12px rgba(255,215,0,0.5))}
+.poster .p-trophy{font-size:42px;filter:drop-shadow(0 4px 12px rgba(255,215,0,0.5));flex:none}
 .poster .p-title-wrap{margin-bottom:18px}
 .poster .p-title{font-family:"Orbitron",sans-serif;font-size:100px;font-weight:900;letter-spacing:8px;color:#ffffff;line-height:1;position:relative;text-shadow:0 0 20px rgba(33,166,122,0.6),0 0 40px rgba(33,166,122,0.4),0 0 60px rgba(33,166,122,0.2)}
 .poster .p-title::after{content:"";position:absolute;bottom:-8px;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,#21a67a,transparent)}
 .poster .p-matchday{font-family:"Orbitron",sans-serif;font-size:18px;font-weight:700;letter-spacing:3px;color:#21a67a;margin-top:10px;text-transform:uppercase}
-.poster .p-match-info{background:rgba(255,255,255,0.08);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.15);border-radius:16px;padding:20px 28px;margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 8px 32px rgba(0,0,0,0.3)}
-.poster .p-match-info .info-block{display:flex;flex-direction:column;gap:4px}
+.poster .p-match-info{background:rgba(255,255,255,0.08);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.15);border-radius:16px;padding:20px 28px;margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;gap:14px;box-shadow:0 8px 32px rgba(0,0,0,0.3)}
+.poster .p-match-info .info-block{display:flex;flex-direction:column;gap:4px;min-width:0}
 .poster .p-match-info .info-label{font-size:10px;text-transform:uppercase;letter-spacing:2px;color:rgba(255,255,255,0.5);font-weight:700}
-.poster .p-match-info .info-value{font-family:"Orbitron",sans-serif;font-size:18px;font-weight:800;color:#fff;letter-spacing:1px}
+.poster .p-match-info .info-value{font-family:"Orbitron",sans-serif;font-size:18px;font-weight:800;color:#fff;letter-spacing:1px;overflow-wrap:anywhere}
 .poster .p-match-info .info-value.time{color:#21a67a;font-size:22px}
 .poster .p-teams{display:flex;align-items:center;justify-content:center;gap:30px;margin-bottom:20px}
-.poster .p-team{display:flex;flex-direction:column;align-items:center;gap:10px;flex:1}
-.poster .p-logo{width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,0.08);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:2px solid rgba(255,255,255,0.2);display:grid;place-items:center;overflow:hidden;box-shadow:0 8px 32px rgba(0,0,0,0.4)}
+.poster .p-team{display:flex;flex-direction:column;align-items:center;gap:10px;flex:1;min-width:0}
+.poster .p-logo{width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,0.08);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:2px solid rgba(255,255,255,0.2);display:grid;place-items:center;overflow:hidden;box-shadow:0 8px 32px rgba(0,0,0,0.4);flex:none}
 .poster .p-logo img{width:90px;height:90px;object-fit:contain}
 .poster .p-logo .logo-fallback{font-family:"Orbitron",sans-serif;font-size:40px;font-weight:900;color:#21a67a}
-.poster .p-team-name{font-family:"Orbitron",sans-serif;font-size:16px;font-weight:700;letter-spacing:2px;color:#fff;text-transform:uppercase;text-align:center}
-.poster .p-vs{width:70px;height:70px;border-radius:50%;background:linear-gradient(135deg,#21a67a 0%,#1a8a63 100%);color:#fff;display:grid;place-items:center;font-family:"Orbitron",sans-serif;font-weight:900;font-size:24px;box-shadow:0 8px 32px rgba(33,166,122,0.5);border:3px solid rgba(255,255,255,0.2)}
+.poster .p-team-name{font-family:"Orbitron",sans-serif;font-size:16px;font-weight:700;letter-spacing:2px;color:#fff;text-transform:uppercase;text-align:center;overflow-wrap:anywhere;line-height:1.3}
+.poster .p-team-tag{font-size:9px;font-weight:700;letter-spacing:2px;color:rgba(255,255,255,0.45);text-transform:uppercase;margin-top:-4px}
+.poster .p-vs{width:70px;height:70px;border-radius:50%;background:linear-gradient(135deg,#21a67a 0%,#1a8a63 100%);color:#fff;display:grid;place-items:center;font-family:"Orbitron",sans-serif;font-weight:900;font-size:24px;box-shadow:0 8px 32px rgba(33,166,122,0.5);border:3px solid rgba(255,255,255,0.2);flex:none}
 .poster .p-players{display:grid;grid-template-columns:1fr 1fr;gap:0 32px;flex:1;min-height:0}
 .poster .p-col{display:flex;flex-direction:column;gap:10px;min-height:0;justify-content:flex-start}
 .poster .p-row{display:flex;align-items:center;gap:14px;padding:14px 20px;background:rgba(255,255,255,0.05);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.1);border-radius:12px;min-height:0}
-.poster .p-num{font-family:"Orbitron",sans-serif;font-weight:900;font-size:28px;color:#21a67a;min-width:42px;text-align:center;text-shadow:0 0 15px rgba(33,166,122,0.5)}
-.poster .p-name{font-weight:800;font-size:20px;text-transform:uppercase;letter-spacing:0.8px;color:#fff;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.poster .p-num{font-family:"Orbitron",sans-serif;font-weight:900;font-size:28px;color:#21a67a;min-width:42px;text-align:center;text-shadow:0 0 15px rgba(33,166,122,0.5);flex:none}
+.poster .p-name{font-weight:800;font-size:20px;text-transform:uppercase;letter-spacing:0.8px;color:#fff;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .poster[data-size="large"] .p-row{padding:18px 22px;gap:16px}
 .poster[data-size="large"] .p-num{font-size:34px;min-width:48px}
 .poster[data-size="large"] .p-name{font-size:26px}
@@ -163,10 +164,6 @@ body[data-view="kader"] .kader-view{display:block}
 .poster[data-size="xsmall"] .p-name{font-size:17px}
 .poster[data-size="xsmall"] .p-col{gap:9px}
 .poster .p-empty{text-align:center;padding:60px;color:rgba(255,255,255,0.4);font-size:20px;font-weight:600}
-@media(max-width:1120px){.poster{width:100%}}
-@media(max-width:820px){.kader-grid{grid-template-columns:1fr}.matchday-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
-@media(max-width:700px){.kader-container{padding:24px}.poster .content{padding:36px 28px}.poster .p-title{font-size:72px}.poster .p-logo{width:80px;height:80px}.poster .p-logo img{width:65px;height:65px}.poster .p-vs{width:50px;height:50px;font-size:18px}.poster .p-num{font-size:18px}.poster .p-name{font-size:13px}.matchday-grid{grid-template-columns:repeat(2,1fr)}}
-@media print{body>*:not(.poster){display:none!important}.poster{box-shadow:none;border-radius:0;width:100%}}
 .toolbar{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:16px;margin:27px 0 18px}
 .toolbar-left,.toolbar-right{display:flex;align-items:end;gap:10px;flex-wrap:wrap}
 .toolbar-left{flex-direction:column;align-items:flex-start}
@@ -197,7 +194,7 @@ h2{font-size:18px;letter-spacing:-.5px;margin:0 0 3px}
 .badge.e{background:#fff1d9;color:var(--yellow)}
 .badge.et{background:#e8eafd;color:#6267ba}
 .badge.none{background:#fdecec;color:var(--red)}
-.table-scroll{overflow-x:auto;max-width:100%}
+.table-scroll{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
 table{border-collapse:separate;border-spacing:0;width:100%;min-width:670px;text-align:left}
 th{background:#f8faf9;color:#6a7f84;text-transform:uppercase;letter-spacing:.8px;font-size:10px;font-weight:800;height:54px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 td{height:62px;border-bottom:1px solid #eef2f1;font-weight:600}
@@ -205,7 +202,7 @@ th,td{padding:8px 12px}
 th:first-child,td:first-child{padding-left:24px}
 th:last-child,td:last-child{padding-right:24px}
 tbody tr:last-child td{border-bottom:0}
-.name-cell{min-width:130px;cursor:pointer;transition:all 0.2s ease}
+.name-cell{min-width:130px;cursor:pointer;transition:background 0.2s ease,color 0.2s ease}
 .name-cell:hover{background:#e9f8f1;color:var(--green)}
 .first-cell{min-width:130px;cursor:pointer;transition:all 0.2s ease}
 .first-cell:hover{background:#e9f8f1;color:var(--green)}
@@ -245,16 +242,16 @@ tbody tr:last-child td{border-bottom:0}
 .message.ok{color:#16845c}
 .player-modal-backdrop{position:fixed;inset:0;background:rgba(16,45,56,0.85);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:20px;z-index:100}
 .player-modal-backdrop.open{display:flex}
-@keyframes fadeIn{from{opacity:0}to{opacity:1}}
 @keyframes slideUp{from{transform:translateY(30px);opacity:0}to{transform:translateY(0);opacity:1}}
 .player-modal{background:linear-gradient(135deg,#0a0f0e 0%,#142b38 50%,#0a0f0e 100%);border-radius:24px;padding:0;width:min(100%,680px);max-height:90vh;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,0.6);border:1px solid rgba(255,255,255,0.1);animation:slideUp 0.3s ease;position:relative}
 .player-modal::before{content:"";position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle at 30% 20%,rgba(33,166,122,0.2) 0%,transparent 50%),radial-gradient(circle at 70% 80%,rgba(33,166,122,0.1) 0%,transparent 50%);pointer-events:none}
 .player-modal>*{position:relative;z-index:1}
-.player-modal-header{padding:32px 36px 24px;border-bottom:1px solid rgba(255,255,255,0.1);display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
-.player-modal-header .player-info{flex:1}
-.player-modal-header .player-name{font-family:"Orbitron",sans-serif;font-size:32px;font-weight:900;letter-spacing:2px;background:linear-gradient(90deg,#fff,#21a67a);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin:0 0 6px;text-transform:uppercase}
+/* ✅ FIX: Platz rechts für Schließen-Button, damit Badge nicht überlappt */
+.player-modal-header{padding:32px 70px 24px 36px;border-bottom:1px solid rgba(255,255,255,0.1);display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;row-gap:8px}
+.player-modal-header .player-info{flex:1;min-width:150px}
+.player-modal-header .player-name{font-family:"Orbitron",sans-serif;font-size:32px;font-weight:900;letter-spacing:2px;background:linear-gradient(90deg,#fff,#21a67a);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin:0 0 6px;text-transform:uppercase;overflow-wrap:anywhere}
 .player-modal-header .player-vorname{font-size:18px;color:rgba(255,255,255,0.7);font-weight:600;letter-spacing:1px}
-.player-modal-header .player-id-badge{background:rgba(33,166,122,0.2);border:1px solid rgba(33,166,122,0.4);color:#21a67a;padding:8px 14px;border-radius:10px;font-family:"Orbitron",sans-serif;font-size:12px;font-weight:800;letter-spacing:1px}
+.player-modal-header .player-id-badge{background:rgba(33,166,122,0.2);border:1px solid rgba(33,166,122,0.4);color:#21a67a;padding:8px 14px;border-radius:10px;font-family:"Orbitron",sans-serif;font-size:12px;font-weight:800;letter-spacing:1px;flex:none}
 .player-modal-close{position:absolute;top:20px;right:20px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);color:#fff;display:grid;place-items:center;cursor:pointer;transition:all 0.2s ease;z-index:2}
 .player-modal-close:hover{background:rgba(196,77,77,0.3);border-color:rgba(196,77,77,0.5);transform:rotate(90deg)}
 .player-modal-close svg{width:20px;height:20px}
@@ -268,9 +265,9 @@ tbody tr:last-child td{border-bottom:0}
 .player-stat-card.highlight{background:linear-gradient(135deg,rgba(33,166,122,0.2) 0%,rgba(33,166,122,0.05) 100%);border-color:rgba(33,166,122,0.4)}
 .player-stat-card.highlight .stat-value{background:linear-gradient(90deg,#fff,#21a67a);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
 .player-rate-section{background:rgba(255,255,255,0.06);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.12);border-radius:14px;padding:20px;margin-bottom:28px}
-.player-rate-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.player-rate-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:10px}
 .player-rate-header .rate-title{font-size:12px;text-transform:uppercase;letter-spacing:1.5px;color:rgba(255,255,255,0.6);font-weight:700}
-.player-rate-header .rate-percent{font-family:"Orbitron",sans-serif;font-size:22px;font-weight:900}
+.player-rate-header .rate-percent{font-family:"Orbitron",sans-serif;font-size:22px;font-weight:900;flex:none}
 .player-rate-bar{width:100%;height:10px;background:rgba(255,255,255,0.08);border-radius:8px;overflow:hidden}
 .player-rate-bar-fill{height:100%;border-radius:8px;transition:width 0.6s ease}
 .player-monthly-section{margin-top:8px}
@@ -289,16 +286,14 @@ tbody tr:last-child td{border-bottom:0}
 .player-legend-item .legend-badge.e{background:#fff1d9;color:#b77712}
 .player-legend-item .legend-badge.et{background:#e8eafd;color:#6267ba}
 .player-legend-item .legend-badge.none{background:#fdecec;color:#c44d4d}
-@media(max-width:600px){.player-modal-header{padding:24px 20px 18px}.player-modal-header .player-name{font-size:24px}.player-modal-body{padding:20px}.player-stats-grid{grid-template-columns:1fr 1fr}.player-monthly-grid{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:400px){.player-monthly-grid{grid-template-columns:repeat(2,1fr)}}
 .modal-backdrop{position:fixed;inset:0;background:#102d38a8;display:none;align-items:center;justify-content:center;padding:18px;z-index:20}
 .modal-backdrop.open{display:flex}
-.modal{background:#fff;border-radius:20px;padding:26px;width:min(100%,430px);box-shadow:0 25px 80px #102d3850}
+.modal{background:#fff;border-radius:20px;padding:26px;width:min(100%,430px);box-shadow:0 25px 80px #102d3850;max-height:90vh;overflow-y:auto}
 .modal h2{font-size:21px;margin-bottom:7px}
 .modal p{color:var(--muted);line-height:1.5;margin:0 0 20px}
 .fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .fields input{width:100%}
-.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:24px}
+.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:24px;flex-wrap:wrap}
 .danger{color:var(--red)!important;margin-right:auto}
 .status-options{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .status-option{height:45px;border:1px solid var(--line);background:#fff;border-radius:10px;font-weight:800}
@@ -310,8 +305,107 @@ tbody tr:last-child td{border-bottom:0}
 .pin-hint{text-align:center;color:var(--muted);font-size:12px;margin-top:10px}
 .pin-icon-wrap{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#e9f8f1;color:#16845c;margin:0 auto 15px}
 .pin-icon-wrap svg{width:26px;height:26px}
-@media(max-width:700px){.shell{padding:18px 12px 40px}.topline{margin-bottom:18px}.hero{padding:26px 22px}.hero-mark{display:none}.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:1/-1}.stat{padding:12px}.panel-head{padding:19px 17px}.panel-foot{padding:14px 17px}.top-note span:not(.lock-btn){display:none}}
-@media(max-width:430px){.stats{grid-template-columns:1fr 1fr}.toolbar-right{width:100%}#date-input{flex:1;min-width:0}.fields{grid-template-columns:1fr}}
+
+/* ============================================================
+   ✅ MOBILE OPTIMIERUNG
+   ============================================================ */
+@media(max-width:1120px){
+  .poster-stage .poster{width:100%}
+}
+@media(max-width:820px){
+  .kader-grid{grid-template-columns:1fr}
+  .matchday-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+  #nominate-list{max-height:340px;overflow-y:auto;padding-right:4px}
+}
+@media(max-width:700px){
+  .shell{padding:16px 12px 40px}
+  .topline{margin-bottom:16px}
+  .hero{padding:22px 18px}
+  .hero-mark{display:none}
+  .view-tabs{margin:18px 0 14px}
+  .view-tabs .tab{flex:1;justify-content:center;height:44px;padding:0 10px}
+  /* Toolbar: keine überlappenden Buttons mehr */
+  .toolbar{flex-direction:column;align-items:stretch;gap:12px;margin:20px 0 14px}
+  .toolbar-left,.toolbar-right{width:100%}
+  .period-fields{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .period-fields>div{min-width:0}
+  #month-select,#year-select{width:100%;min-width:0}
+  .toolbar-right{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .toolbar-right>div{grid-column:1/-1}
+  #date-input{width:100%}
+  .toolbar-right .btn{width:100%;height:46px}
+  .stats{grid-template-columns:1fr 1fr}
+  .stat:last-child{grid-column:1/-1}
+  .stat{padding:12px}
+  .panel-head{padding:16px 14px}
+  .panel-foot{padding:12px 14px}
+  .top-note span:not(.lock-btn){display:none}
+  /* Namensspalte bleibt beim Scrollen sichtbar */
+  th.name-cell{position:sticky;left:0;z-index:3;background:#f8faf9}
+  td.name-cell{position:sticky;left:0;z-index:2;background:#fff;box-shadow:4px 0 6px rgba(20,43,56,.06)}
+  td.name-cell:hover{background:#e9f8f1}
+  /* Matchday-Header stapeln statt überlappen */
+  .matchday-overview-header{flex-direction:column;align-items:flex-start;gap:14px}
+  .matchday-overview-header h2{font-size:20px}
+  .matchday-stats{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .detail-header{flex-wrap:wrap;gap:10px}
+  .detail-header h2{font-size:18px;flex:1;text-align:center;min-width:110px}
+  .detail-header .back-btn{padding:9px 12px;font-size:13px}
+  .kader-container{padding:16px}
+  .glass-card{padding:16px}
+  .nom-head label{font-size:13px}
+  .kader-actions{flex-direction:column}
+  .kader-actions .glass-btn{width:100%;height:48px}
+  .kader-form .glass-btn{width:100%}
+  /* Poster-Vorschau mobil: rechteckig, nichts wird abgeschnitten.
+     Der PNG-Export bleibt immer quadratisch 1080×1080 (Clone). */
+  .poster-stage .poster{aspect-ratio:auto}
+  .poster-stage .poster .content{height:auto;padding:24px 18px}
+  .poster-stage .poster .p-league{font-size:12px;letter-spacing:2px}
+  .poster-stage .poster .p-trophy{font-size:24px}
+  .poster-stage .poster .p-title{font-size:clamp(38px,12vw,72px);letter-spacing:4px}
+  .poster-stage .poster .p-matchday{font-size:12px;letter-spacing:2px}
+  .poster-stage .poster .p-match-info{padding:12px 14px;gap:10px}
+  .poster-stage .poster .p-match-info .info-block{flex:1}
+  .poster-stage .poster .p-match-info .info-label{font-size:7px;letter-spacing:1px}
+  .poster-stage .poster .p-match-info .info-value{font-size:10px}
+  .poster-stage .poster .p-match-info .info-value.time{font-size:12px}
+  .poster-stage .poster .p-teams{gap:12px}
+  .poster-stage .poster .p-logo{width:64px;height:64px}
+  .poster-stage .poster .p-logo img{width:52px;height:52px}
+  .poster-stage .poster .p-logo .logo-fallback{font-size:24px}
+  .poster-stage .poster .p-vs{width:40px;height:40px;font-size:14px;border-width:2px}
+  .poster-stage .poster .p-team-name{font-size:10px;letter-spacing:1px;line-height:1.25}
+  .poster-stage .poster .p-team-tag{font-size:7px}
+  .poster-stage .poster .p-players{gap:0 12px}
+  .poster-stage .poster .p-col{gap:6px!important}
+  .poster-stage .poster .p-row{padding:8px 10px!important;gap:8px!important;border-radius:8px}
+  .poster-stage .poster .p-num{font-size:14px!important;min-width:22px!important}
+  .poster-stage .poster .p-name{font-size:11px!important;letter-spacing:.3px}
+  .poster-stage .poster .p-empty{padding:30px;font-size:14px}
+}
+@media(max-width:600px){
+  .kader-form .fields{grid-template-columns:1fr}
+  .logo-box{flex-direction:column}
+  .player-modal-header{padding:22px 56px 16px 18px}
+  .player-modal-header .player-name{font-size:22px}
+  .player-modal-body{padding:18px}
+  .player-stats-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .player-monthly-grid{grid-template-columns:repeat(3,1fr)}
+  .matchday-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:480px){
+  .toolbar-right{grid-template-columns:1fr}
+  .fields{grid-template-columns:1fr}
+  .nom-row{padding:10px 12px}
+  .num-input{width:52px}
+}
+@media(max-width:400px){
+  .player-monthly-grid{grid-template-columns:repeat(2,1fr)}
+  .matchday-card{padding:12px 10px}
+  .matchday-card .md-title{font-size:24px}
+}
+@media print{body>*:not(.poster){display:none!important}.poster{box-shadow:none;border-radius:0;width:100%}}
 </style>
 </head>
 <body data-view="training">
@@ -469,13 +563,14 @@ tbody tr:last-child td{border-bottom:0}
             <label for="m-venue">Spielort</label>
             <input id="m-venue" maxlength="40" placeholder="Sportplatz Peggau">
           </div>
+          <!-- ✅ FIX: Gegner-Logik – eigene Felder, unabhängig von H/A -->
           <div>
-            <label for="m-home">Heimverein</label>
-            <input id="m-home" maxlength="40" placeholder="ASV Gösting">
+            <label for="m-own">Dein Verein</label>
+            <input id="m-own" maxlength="40" placeholder="ASV Gösting">
           </div>
           <div>
-            <label for="m-away">Gastverein (Gegner)</label>
-            <input id="m-away" maxlength="40" placeholder="Gegner eingeben">
+            <label for="m-opponent">Gegner</label>
+            <input id="m-opponent" maxlength="40" placeholder="z. B. SV Baumit Peggau">
           </div>
           <div>
             <label for="m-league">Liga</label>
@@ -484,12 +579,12 @@ tbody tr:last-child td{border-bottom:0}
         </div>
         <div class="logo-box">
           <div class="logo-slot">
-            <label>Logo Heim (Poster-Hintergrund)</label>
+            <label>Logo Dein Verein (Poster-Hintergrund)</label>
             <img id="home-logo-prev" alt="" style="display:none">
             <input id="m-home-logo" type="file" accept="image/*">
           </div>
           <div class="logo-slot">
-            <label>Logo Gast</label>
+            <label>Logo Gegner</label>
             <img id="away-logo-prev" alt="" style="display:none">
             <input id="m-away-logo" type="file" accept="image/*">
           </div>
@@ -672,8 +767,6 @@ let seasonStartYear = now.getMonth() >= 6 ? now.getFullYear() : now.getFullYear(
 let seasonEndYear = seasonStartYear + 1;
 let month = now.getMonth();
 let year = seasonStartYear;
-
-// Jul, Aug, Sep, Okt, Nov, Dez, Jan, Feb, Mär, Apr, Mai, Jun
 const seasonMonthOrder = [6,7,8,9,10,11,0,1,2,3,4,5];
 
 let records = [];
@@ -695,7 +788,8 @@ function initMatchdays(){
   for(let i = 0; i < TOTAL_MATCHDAYS; i++){
     arr.push({
       matchday: i+1, date:'', time:'', venue:'',
-      home:'', away:'', league:'STFV 1. KLASSE',
+      home:'', away:'', own:'', opponent:'',
+      league:'STFV 1. KLASSE',
       isHome: true, homeLogo:'', awayLogo:'', nominations:[]
     });
   }
@@ -708,6 +802,29 @@ function currentMatchday(){
 
 async function saveMatchdays(){
   await window.dataSdk.saveMatchdays(matchdays);
+}
+
+// ===== ✅ GEGNER-LOGIK =====
+// Erkennt den eigenen Verein (Sicherheitsnetz für alte Daten)
+function isOwnClub(name){
+  return /g(ö|oe|o)sting/i.test(String(name || ''));
+}
+
+// Liefert IMMER {own, opp} – der Gegner ist nie der eigene Verein.
+// Neue Daten: own/opponent-Felder. Alte Daten: aus home/away + H/A ableiten,
+// inkl. automatischer Korrektur falls Gösting falsch zugeordnet war.
+function mdOwnOpp(md){
+  let own = String(md.own || '').trim();
+  let opp = String(md.opponent || '').trim();
+  if(!own && !opp){
+    own = String((md.isHome === false ? md.away : md.home) || '').trim();
+    opp = String((md.isHome === false ? md.home : md.away) || '').trim();
+    // Falls eigener Verein als "Gegner" erkannt wurde → tauschen
+    if(isOwnClub(opp) && !isOwnClub(own)){
+      const tmp = own; own = opp; opp = tmp;
+    }
+  }
+  return { own, opp };
 }
 
 // ===== FIREBASE SDK =====
@@ -977,8 +1094,7 @@ async function handlePinSubmit(){
   }
   const valid = await verifyPin(pin);
   if(valid){
-    // ✅ FIX 1: Aktion VOR dem Schließen merken,
-    // da closePinModal() pendingAction auf null setzt
+    // ✅ FIX: Aktion VOR dem Schließen merken
     const action = pendingAction;
     setUnlocked();
     closePinModal();
@@ -1430,20 +1546,18 @@ function renderMatchdayOverview(){
   $('md-filled-count').textContent = filled;
   $('md-total-players').textContent = players().length;
   $('matchday-grid').innerHTML = matchdays.map((md,i) => {
+    const { own, opp } = mdOwnOpp(md);
     const hasData =
-      (md.nominations && md.nominations.length > 0) || md.date || md.away;
+      (md.nominations && md.nominations.length > 0) || md.date || opp;
     const locationClass =
       md.isHome === true ? 'home' : md.isHome === false ? 'away' : 'none';
     const locationLabel =
       md.isHome === true ? 'H' : md.isHome === false ? 'A' : '?';
 
-    // ✅ BONUS: @ für Auswärtsspiele, vs für Heimspiele
-    const opponent = md.isHome === false
-      ? (md.home || md.away)
-      : (md.away || md.home);
-    const opponentHtml = opponent
+    // ✅ FIX: Kachel zeigt IMMER den Gegner – nie den eigenen Verein
+    const opponentHtml = opp
       ? `<span class="vs-label">${md.isHome === false ? '@' : 'vs'}</span>` +
-        `<span class="opp-name">${escapeHtml(opponent)}</span>`
+        `<span class="opp-name">${escapeHtml(opp)}</span>`
       : '<span style="opacity:.4">Kein Gegner</span>';
 
     const infoHtml =
@@ -1495,13 +1609,11 @@ function renderNominate(){
 // ===== INIT =====
 async function init(){
 
-  // Saison-Monate Dropdown (Jul → Jun)
   for(const m of seasonMonthOrder){
     $('month-select').add(new Option(months[m], m));
   }
   $('month-select').add(new Option('Gesamte Saison', 'all'));
 
-  // Saison Dropdown
   for(let y = now.getFullYear()-3; y <= now.getFullYear()+2; y++){
     const label = `Saison ${y}/${String(y+1).slice(-2)}`;
     $('year-select').add(new Option(label, y));
@@ -1529,7 +1641,6 @@ async function init(){
 
   if(!ready) message('Firebase Verbindung fehlgeschlagen.');
 
-  // Monat wechseln
   $('month-select').addEventListener('change', e => {
     if(e.target.value === 'all'){
       showAll = true;
@@ -1541,7 +1652,6 @@ async function init(){
     render();
   });
 
-  // Saison wechseln
   $('year-select').addEventListener('change', e => {
     year = +e.target.value;
     seasonStartYear = year;
@@ -1550,7 +1660,6 @@ async function init(){
     render();
   });
 
-  // Tag hinzufügen
   $('add-day').addEventListener('click', () => requireAuth(async () => {
     const date = $('date-input').value;
     if(!date) return message('Bitte ein Datum wählen.');
@@ -1562,18 +1671,15 @@ async function init(){
     );
   }));
 
-  // Spieler hinzufügen
   $('add-player').addEventListener('click', () =>
     requireAuth(() => openModal('player'))
   );
 
-  // Modal Cancel
   $('modal-cancel').addEventListener('click', closeModal);
   $('modal-backdrop').addEventListener('click', e => {
     if(e.target === $('modal-backdrop')) closeModal();
   });
 
-  // Modal Save
   $('modal-save').addEventListener('click', () => requireAuth(async () => {
     if(!modalState) return;
 
@@ -1630,7 +1736,6 @@ async function init(){
 
     const so = e.target.closest('[data-choice]');
     if(so && modalState?.type === 'status'){
-      // Status-Daten VOR requireAuth merken (PIN-Modal könnte dazwischenfunken)
       const choice = so.dataset.choice;
       const playerId = modalState.player.__backendId;
       const statusDate = modalState.date;
@@ -1662,13 +1767,11 @@ async function init(){
     }
   });
 
-  // Lock Toggle
   $('lock-toggle').addEventListener('click', () => {
     if(isUnlocked()) lock();
     else openPinModal(() => {});
   });
 
-  // PIN
   $('pin-submit').addEventListener('click', handlePinSubmit);
   $('pin-cancel').addEventListener('click', closePinModal);
   $('pin-backdrop').addEventListener('click', e => {
@@ -1678,12 +1781,10 @@ async function init(){
     if(e.key === 'Enter') handlePinSubmit();
   });
 
-  // Inaktivität
   document.addEventListener('mousemove', () => {
     if(isUnlocked()) resetInactivityTimer();
   });
 
-  // Escape
   document.addEventListener('keydown', e => {
     if(e.key === 'Escape'){
       closeModal();
@@ -1692,7 +1793,6 @@ async function init(){
     }
   });
 
-  // Tabs
   $('tab-training').addEventListener('click', () => {
     view = 'training';
     document.body.dataset.view = 'training';
@@ -1709,18 +1809,21 @@ async function init(){
     renderMatchdayOverview();
   });
 
-  // Matchday Detail öffnen
+  // ===== MATCHDAY DETAIL ÖFFNEN =====
   function openMatchdayDetail(index){
     currentMatchdayIndex = index;
     const md = matchdays[index];
+    const { own, opp } = mdOwnOpp(md);
+
     $('detail-title').textContent = `MATCHDAY ${md.matchday}`;
     $('detail-badge').textContent = `MD ${md.matchday}`;
     $('m-location').value = md.isHome === false ? 'away' : 'home';
     $('m-date').value = md.date || '';
     $('m-time').value = md.time || '';
     $('m-venue').value = md.venue || '';
-    $('m-home').value = md.home || '';
-    $('m-away').value = md.away || '';
+    // ✅ FIX: Eigener Verein + Gegner getrennt – unabhängig von H/A
+    $('m-own').value = own;
+    $('m-opponent').value = opp;
     $('m-league').value = md.league || 'STFV 1. KLASSE';
 
     const homePrev = $('home-logo-prev');
@@ -1748,7 +1851,6 @@ async function init(){
     iconize();
   }
 
-  // Matchday Detail schließen
   function closeMatchdayDetail(){
     $('matchday-detail').classList.remove('active');
     $('matchday-overview').classList.remove('hidden');
@@ -1758,7 +1860,7 @@ async function init(){
 
   $('back-to-overview').addEventListener('click', closeMatchdayDetail);
 
-  // Logo Upload
+  // ===== LOGO UPLOAD =====
   function fileToBase64(file){
     return new Promise((res, rej) => {
       const r = new FileReader();
@@ -1768,7 +1870,6 @@ async function init(){
     });
   }
 
-  // ✅ FIX 3: Größenlimit 400 KB + PIN-Schutz + Auto-Speichern
   $('m-home-logo').addEventListener('change', e => {
     const file = e.target.files[0];
     if(!file) return;
@@ -1809,34 +1910,39 @@ async function init(){
     });
   });
 
-  // Spieltag speichern
+  // ===== SPIELTAG SPEICHERN =====
   $('save-match').addEventListener('click', () => requireAuth(() => {
     if(currentMatchdayIndex === null) return;
     const md = matchdays[currentMatchdayIndex];
-    md.isHome  = $('m-location').value === 'home';
-    md.date    = $('m-date').value.trim();
-    md.time    = $('m-time').value.trim();
-    md.venue   = $('m-venue').value.trim();
-    md.home    = $('m-home').value.trim();
-    md.away    = $('m-away').value.trim();
-    md.league  = $('m-league').value.trim();
+    md.isHome   = $('m-location').value === 'home';
+    md.date     = $('m-date').value.trim();
+    md.time     = $('m-time').value.trim();
+    md.venue    = $('m-venue').value.trim();
+    md.league   = $('m-league').value.trim();
+
+    // ✅ FIX: Gegner bleibt immer der Gegner – H/A bestimmt nur Platzierung
+    md.own      = $('m-own').value.trim();
+    md.opponent = $('m-opponent').value.trim();
+    md.home     = md.isHome ? md.own : md.opponent;
+    md.away     = md.isHome ? md.opponent : md.own;
+
     saveMatchdays();
     message('Spieltag gespeichert.', true);
     renderMatchdayOverview();
   }));
 
-  // Nominierung ändern
+  // ===== NOMINIERUNG ÄNDERN =====
   document.addEventListener('change', e => {
     if(currentMatchdayIndex === null) return;
 
     const chk = e.target.closest('.nom-check');
     if(chk){
-      // ✅ FIX 2: Wunsch-Zustand VOR dem Zurücksetzen merken,
-      // sonst macht die Aktion nach PIN-Eingabe das Gegenteil
+      // ✅ FIX: Wunsch-Zustand merken, bevor zurückgesetzt wird
       const wantChecked = chk.checked;
       if(!isUnlocked()) chk.checked = !wantChecked;
       requireAuth(() => {
         const md = currentMatchday();
+        if(!md) return;
         if(!md.nominations) md.nominations = [];
         const id = chk.dataset.nomId;
         if(wantChecked){
@@ -1852,7 +1958,6 @@ async function init(){
           md.nominations = md.nominations.filter(n => n.id !== id);
         }
         renderNominate();
-        // ✅ FIX 4: Auto-Speichern – geht nicht mehr verloren
         saveMatchdays();
         message('Nominierung gespeichert.', true);
       });
@@ -1865,11 +1970,11 @@ async function init(){
       const val = numInp.value;
       requireAuth(() => {
         const md = currentMatchday();
+        if(!md) return;
         if(!md.nominations) md.nominations = [];
         const nom = md.nominations.find(n => n.id === id);
         if(nom){
           nom.number = val;
-          // ✅ FIX 4: Auto-Speichern
           saveMatchdays();
           message('Trikotnummer gespeichert.', true);
         }
@@ -1877,7 +1982,7 @@ async function init(){
     }
   });
 
-  // Poster generieren
+  // ===== POSTER GENERIEREN =====
   $('gen-poster').addEventListener('click', () => {
     if(currentMatchdayIndex === null) return;
     const md = currentMatchday();
@@ -1885,7 +1990,9 @@ async function init(){
     const poster = $('poster');
     const content = $('poster-content');
     const bgLogo = $('poster-bg-logo');
+    const { own, opp } = mdOwnOpp(md);
 
+    // Hintergrund = IMMER das Logo des eigenen Vereins
     if(md.homeLogo){
       bgLogo.innerHTML = `<img src="${md.homeLogo}" alt="">`;
       bgLogo.style.display = 'grid';
@@ -1915,23 +2022,29 @@ async function init(){
       const player = records.find(r => r.__backendId === nom.id);
       if(!player) return '';
       return `<div class="p-row">
-        <span class="p-num">${nom.number||'–'}</span>
+        <span class="p-num">${escapeHtml(nom.number||'–')}</span>
         <span class="p-name">
           ${escapeHtml(player.vorname)} ${escapeHtml(player.name)}
         </span>
       </div>`;
     };
 
-    const homeLogoHtml = md.homeLogo
-      ? `<img src="${md.homeLogo}" alt="${escapeHtml(md.home)}">`
-      : `<span class="logo-fallback">
-          ${escapeHtml((md.home||'H').charAt(0).toUpperCase())}
-        </span>`;
-    const awayLogoHtml = md.awayLogo
-      ? `<img src="${md.awayLogo}" alt="${escapeHtml(md.away)}">`
-      : `<span class="logo-fallback">
-          ${escapeHtml((md.away||'A').charAt(0).toUpperCase())}
-        </span>`;
+    // ✅ FIX: Poster-Platzierung korrekt nach H/A – Gegner nie als eigener Verein
+    const ownName  = own || 'Dein Verein';
+    const oppName  = opp || 'Gegner';
+    const ownLogo  = md.homeLogo;   // Logo Dein Verein
+    const oppLogo  = md.awayLogo;   // Logo Gegner
+
+    const leftName  = md.isHome ? ownName : oppName;
+    const rightName = md.isHome ? oppName : ownName;
+    const leftLogo  = md.isHome ? ownLogo : oppLogo;
+    const rightLogo = md.isHome ? oppLogo : ownLogo;
+    const leftTag   = md.isHome ? 'Heim' : 'Gast';
+    const rightTag  = md.isHome ? 'Gast' : 'Heim';
+
+    const logoHtml = (src, name) => src
+      ? `<img src="${src}" alt="${escapeHtml(name)}">`
+      : `<span class="logo-fallback">${escapeHtml((name||'?').charAt(0).toUpperCase())}</span>`;
 
     content.innerHTML = `
       <div class="p-header">
@@ -1958,13 +2071,15 @@ async function init(){
       </div>
       <div class="p-teams">
         <div class="p-team">
-          <div class="p-logo">${homeLogoHtml}</div>
-          <div class="p-team-name">${escapeHtml(md.home||'Heim')}</div>
+          <div class="p-logo">${logoHtml(leftLogo, leftName)}</div>
+          <div class="p-team-name">${escapeHtml(leftName)}</div>
+          <div class="p-team-tag">${leftTag}</div>
         </div>
         <div class="p-vs">VS</div>
         <div class="p-team">
-          <div class="p-logo">${awayLogoHtml}</div>
-          <div class="p-team-name">${escapeHtml(md.away||'Gast')}</div>
+          <div class="p-logo">${logoHtml(rightLogo, rightName)}</div>
+          <div class="p-team-name">${escapeHtml(rightName)}</div>
+          <div class="p-team-tag">${rightTag}</div>
         </div>
       </div>
       <div class="p-players">
@@ -1975,13 +2090,30 @@ async function init(){
     message('Kaderliste generiert!', true);
   });
 
-  // Poster herunterladen
+  // ===== POSTER HERUNTERLADEN =====
+  // ✅ FIX: Export immer in voller 1080×1080-Qualität (auch am Handy!),
+  // indem ein unsichtbarer Klon in Desktop-Größe gerendert wird.
   $('download-poster').addEventListener('click', async () => {
-    const poster = $('poster');
+    if($('poster-content').querySelector('.p-empty')){
+      message('Bitte zuerst die Kaderliste generieren.');
+      return;
+    }
+    const btn = $('download-poster');
+    btn.disabled = true;
+    let clone = null;
     try {
-      $('download-poster').disabled = true;
-      const canvas = await html2canvas(poster, {
-        scale:2, useCORS:true, backgroundColor:null, logging:false
+      clone = $('poster').cloneNode(true);
+      clone.removeAttribute('id');
+      clone.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
+      clone.style.cssText =
+        'position:fixed;left:-10000px;top:0;width:1080px;max-width:none;' +
+        'aspect-ratio:1/1;margin:0;border-radius:0;box-shadow:none;';
+      document.body.appendChild(clone);
+      if(document.fonts && document.fonts.ready) await document.fonts.ready;
+
+      const canvas = await html2canvas(clone, {
+        scale:2, useCORS:true, backgroundColor:'#0a0f0e',
+        logging:false, width:1080, height:1080
       });
       const link = document.createElement('a');
       link.download = `kader-spieltag-${
@@ -1996,7 +2128,8 @@ async function init(){
       console.error('Download Fehler:', e);
       message('Download fehlgeschlagen.');
     } finally {
-      $('download-poster').disabled = false;
+      if(clone) clone.remove();
+      btn.disabled = false;
     }
   });
 
