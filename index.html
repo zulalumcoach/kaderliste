@@ -6,7 +6,7 @@
 <title>Spieler-Trainingsliste</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Bebas+Neue&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/lucide@0.577.0/dist/umd/lucide.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 <style>
@@ -171,8 +171,7 @@ body[data-view="kader"] .kader-view{display:block}
 label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:1px;color:#60757c;font-weight:800;margin-bottom:7px}
 select,input{height:42px;border:1px solid #dce6e4;border-radius:10px;background:#fff;color:var(--navy);padding:0 12px;outline:none}
 select:focus,input:focus{border-color:var(--green)}
-#month-select{min-width:145px}
-#year-select{min-width:145px}
+#month-select,#year-select{min-width:145px}
 .btn{height:42px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--navy);display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 15px;font-weight:800;white-space:nowrap}
 .btn svg{width:17px;height:17px}
 .btn.primary{background:var(--green);border-color:var(--green);color:white}
@@ -304,12 +303,7 @@ tbody tr:last-child td{border-bottom:0}
 .pin-hint{text-align:center;color:var(--muted);font-size:12px;margin-top:10px}
 .pin-icon-wrap{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#e9f8f1;color:#16845c;margin:0 auto 15px}
 .pin-icon-wrap svg{width:26px;height:26px}
-/* ============================================================
-   ✅ MOBILE OPTIMIERUNG
-   ============================================================ */
-@media(max-width:1120px){
-  .poster-stage .poster{width:100%}
-}
+@media(max-width:1120px){.poster-stage .poster{width:100%}}
 @media(max-width:820px){
   .kader-grid{grid-template-columns:1fr}
   .matchday-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
@@ -352,7 +346,7 @@ tbody tr:last-child td{border-bottom:0}
   .kader-actions{flex-direction:column}
   .kader-actions .glass-btn{width:100%;height:48px}
   .kader-form .glass-btn{width:100%}
-  /* ✅ FIX: Mobile-Styles nur für #poster (mit ID), nicht für Klone */
+  /* Mobile-Styles nur für #poster (mit ID), nicht für Klone */
   #poster{aspect-ratio:auto}
   #poster .content{height:auto;padding:24px 18px}
   #poster .p-league{font-size:12px;letter-spacing:2px}
@@ -427,66 +421,33 @@ tbody tr:last-child td{border-bottom:0}
 </section>
 
 <nav class="view-tabs">
-  <button id="tab-training" class="tab active" type="button">
-    <i data-lucide="clipboard-list"></i> Training
-  </button>
-  <button id="tab-kader" class="tab" type="button">
-    <i data-lucide="shield"></i> Matchday-Kader
-  </button>
+  <button id="tab-training" class="tab active" type="button"><i data-lucide="clipboard-list"></i> Training</button>
+  <button id="tab-kader" class="tab" type="button"><i data-lucide="shield"></i> Matchday-Kader</button>
 </nav>
 
 <section class="toolbar training-view">
   <div class="toolbar-left">
     <div class="period-fields">
-      <div>
-        <label for="month-select">Monat</label>
-        <select id="month-select"></select>
-      </div>
-      <div>
-        <label for="year-select">Saison</label>
-        <select id="year-select"></select>
-      </div>
+      <div><label for="month-select">Monat</label><select id="month-select"></select></div>
+      <div><label for="year-select">Saison</label><select id="year-select"></select></div>
     </div>
   </div>
   <div id="training-actions" class="toolbar-right">
-    <div>
-      <label for="date-input">Trainingstag wählen</label>
-      <input id="date-input" type="date">
-    </div>
-    <button id="add-day" class="btn" type="button">
-      <i data-lucide="calendar-plus"></i> Tag hinzufügen
-    </button>
-    <button id="add-player" class="btn primary" type="button">
-      <i data-lucide="user-round-plus"></i> Spieler hinzufügen
-    </button>
+    <div><label for="date-input">Trainingstag wählen</label><input id="date-input" type="date"></div>
+    <button id="add-day" class="btn" type="button"><i data-lucide="calendar-plus"></i> Tag hinzufügen</button>
+    <button id="add-player" class="btn primary" type="button"><i data-lucide="user-round-plus"></i> Spieler hinzufügen</button>
   </div>
 </section>
 
 <section class="stats training-view">
-  <div class="stat">
-    <div class="stat-icon"><i data-lucide="users"></i></div>
-    <div><small>Spieler im Kader</small><strong id="stat-players">0</strong></div>
-  </div>
-  <div class="stat">
-    <div class="stat-icon"><i data-lucide="calendar-days"></i></div>
-    <div><small>Trainingstage</small><strong id="stat-days">0</strong></div>
-  </div>
-  <div class="stat">
-    <div class="stat-icon"><i data-lucide="trending-up"></i></div>
-    <div><small>Ø Teilnahmequote</small><strong id="stat-rate">0 %</strong></div>
-  </div>
+  <div class="stat"><div class="stat-icon"><i data-lucide="users"></i></div><div><small>Spieler im Kader</small><strong id="stat-players">0</strong></div></div>
+  <div class="stat"><div class="stat-icon"><i data-lucide="calendar-days"></i></div><div><small>Trainingstage</small><strong id="stat-days">0</strong></div></div>
+  <div class="stat"><div class="stat-icon"><i data-lucide="trending-up"></i></div><div><small>Ø Teilnahmequote</small><strong id="stat-rate">0 %</strong></div></div>
 </section>
 
 <section class="panel overview training-view" id="overview-panel" style="display:none">
-  <div class="panel-head">
-    <div>
-      <h2>Saison-Gesamtübersicht</h2>
-      <p id="overview-sub" class="sub"></p>
-    </div>
-  </div>
-  <div class="table-scroll">
-    <table><thead id="overview-head"></thead><tbody id="overview-body"></tbody></table>
-  </div>
+  <div class="panel-head"><div><h2>Saison-Gesamtübersicht</h2><p id="overview-sub" class="sub"></p></div></div>
+  <div class="table-scroll"><table><thead id="overview-head"></thead><tbody id="overview-body"></tbody></table></div>
   <div class="panel-foot">💡 Klicke auf einen Spieler für die gesamte Saisonübersicht.</div>
 </section>
 
@@ -500,9 +461,7 @@ tbody tr:last-child td{border-bottom:0}
       <span><b class="badge none">−</b> Nicht teilgenommen</span>
     </div>
   </div>
-  <div class="table-scroll">
-    <table><thead id="table-head"></thead><tbody id="table-body"></tbody></table>
-  </div>
+  <div class="table-scroll"><table><thead id="table-head"></thead><tbody id="table-body"></tbody></table></div>
   <div class="panel-foot">💡 Klicke auf einen Spieler für die Details des aktuellen Monats.</div>
 </section>
 
@@ -514,14 +473,8 @@ tbody tr:last-child td{border-bottom:0}
         <p class="sub">Wähle einen Spieltag für die Kaderplanung</p>
       </div>
       <div class="matchday-stats">
-        <div class="matchday-stat">
-          <div class="stat-num" id="md-filled-count">0</div>
-          <div class="stat-label">Ausgefüllt</div>
-        </div>
-        <div class="matchday-stat">
-          <div class="stat-num" id="md-total-players">0</div>
-          <div class="stat-label">Spieler gesamt</div>
-        </div>
+        <div class="matchday-stat"><div class="stat-num" id="md-filled-count">0</div><div class="stat-label">Ausgefüllt</div></div>
+        <div class="matchday-stat"><div class="stat-num" id="md-total-players">0</div><div class="stat-label">Spieler gesamt</div></div>
       </div>
     </div>
     <div class="matchday-grid" id="matchday-grid"></div>
@@ -529,63 +482,40 @@ tbody tr:last-child td{border-bottom:0}
 
   <div id="matchday-detail" class="matchday-detail">
     <div class="detail-header">
-      <button class="back-btn" id="back-to-overview" type="button">
-        <i data-lucide="arrow-left"></i> Zurück
-      </button>
+      <button class="back-btn" id="back-to-overview" type="button"><i data-lucide="arrow-left"></i> Zurück</button>
       <h2 id="detail-title">MATCHDAY 1</h2>
       <div class="md-badge" id="detail-badge">MD 1</div>
     </div>
     <div class="kader-grid">
       <div class="glass-card kader-form">
         <div class="fields">
-          <div>
-            <label for="m-location">Spielart</label>
+          <div><label for="m-location">Spielart</label>
             <select id="m-location">
               <option value="home">🏠 Heimspiel (H)</option>
               <option value="away">✈️ Auswärtsspiel (A)</option>
             </select>
           </div>
-          <div>
-            <label for="m-date">Datum</label>
-            <input id="m-date" type="text" maxlength="20" placeholder="z. B. FR 06. NOV">
-          </div>
-          <div>
-            <label for="m-time">Uhrzeit</label>
-            <input id="m-time" type="text" maxlength="10" placeholder="z. B. 18:30 UHR">
-          </div>
-          <div>
-            <label for="m-venue">Spielort</label>
-            <input id="m-venue" maxlength="40" placeholder="Sportplatz Peggau">
-          </div>
-          <div>
-            <label for="m-own">Dein Verein</label>
-            <input id="m-own" maxlength="40" placeholder="ASV Gösting">
-          </div>
-          <div>
-            <label for="m-opponent">Gegner</label>
-            <input id="m-opponent" maxlength="40" placeholder="z. B. SV Baumit Peggau">
-          </div>
-          <div>
-            <label for="m-league">Liga</label>
-            <input id="m-league" maxlength="30" placeholder="STFV 1. KLASSE" value="STFV 1. KLASSE">
-          </div>
+          <div><label for="m-date">Datum</label><input id="m-date" type="text" maxlength="20" placeholder="z. B. FR 06. NOV"></div>
+          <div><label for="m-time">Uhrzeit</label><input id="m-time" type="text" maxlength="10" placeholder="z. B. 18:30 UHR"></div>
+          <div><label for="m-venue">Spielort</label><input id="m-venue" maxlength="40" placeholder="Sportplatz Peggau"></div>
+          <div><label for="m-own">Dein Verein</label><input id="m-own" maxlength="40" placeholder="ASV Gösting"></div>
+          <div><label for="m-opponent">Gegner</label><input id="m-opponent" maxlength="40" placeholder="z. B. SV Baumit Peggau"></div>
+          <div><label for="m-league">Liga</label><input id="m-league" maxlength="30" placeholder="STFV 1. KLASSE" value="STFV 1. KLASSE"></div>
         </div>
         <div class="logo-box">
           <div class="logo-slot">
             <label>Logo Dein Verein</label>
-            <img id="home-logo-prev" alt="" style="display:none">
-            <input id="m-home-logo" type="file" accept="image/*">
+            <img id="own-logo-prev" alt="" style="display:none">
+            <input id="m-own-logo" type="file" accept="image/*">
           </div>
           <div class="logo-slot">
             <label>Logo Gegner</label>
-            <img id="away-logo-prev" alt="" style="display:none">
-            <input id="m-away-logo" type="file" accept="image/*">
+            <img id="opp-logo-prev" alt="" style="display:none">
+            <input id="m-opp-logo" type="file" accept="image/*">
           </div>
         </div>
         <div style="margin-top:20px">
-          <button id="save-match" class="glass-btn primary" type="button">
-            <i data-lucide="save"></i> Spieltag speichern
-          </button>
+          <button id="save-match" class="glass-btn primary" type="button"><i data-lucide="save"></i> Spieltag speichern</button>
         </div>
       </div>
       <div class="glass-card">
@@ -597,12 +527,8 @@ tbody tr:last-child td{border-bottom:0}
       </div>
     </div>
     <div class="kader-actions">
-      <button id="gen-poster" class="glass-btn primary" type="button">
-        <i data-lucide="sparkles"></i> Kaderliste generieren
-      </button>
-      <button id="download-poster" class="glass-btn" type="button">
-        <i data-lucide="download"></i> PNG herunterladen
-      </button>
+      <button id="gen-poster" class="glass-btn primary" type="button"><i data-lucide="sparkles"></i> Kaderliste generieren</button>
+      <button id="download-poster" class="glass-btn" type="button"><i data-lucide="download"></i> PNG herunterladen</button>
     </div>
     <div class="poster-stage">
       <div id="poster" class="poster" data-size="medium">
@@ -619,60 +545,25 @@ tbody tr:last-child td{border-bottom:0}
 
 <p id="message" class="message"></p>
 </main>
-<!-- SPIELER DETAIL MODAL -->
 <div id="player-detail-backdrop" class="player-modal-backdrop" role="dialog" aria-modal="true">
   <div class="player-modal">
-    <button class="player-modal-close" id="player-detail-close" type="button" title="Schließen">
-      <i data-lucide="x"></i>
-    </button>
+    <button class="player-modal-close" id="player-detail-close" type="button" title="Schließen"><i data-lucide="x"></i></button>
     <div class="player-modal-header">
-      <div class="player-info">
-        <h3 class="player-name" id="pd-name"></h3>
-        <div class="player-vorname" id="pd-vorname"></div>
-      </div>
+      <div class="player-info"><h3 class="player-name" id="pd-name"></h3><div class="player-vorname" id="pd-vorname"></div></div>
       <div class="player-id-badge" id="pd-season"></div>
     </div>
     <div class="player-modal-body">
       <div class="player-stats-grid">
-        <div class="player-stat-card">
-          <div class="stat-label">Teilnahmen</div>
-          <div class="stat-value" id="pd-attended">0</div>
-          <div class="stat-sub" id="pd-attended-sub">von 0 Tagen</div>
-        </div>
-        <div class="player-stat-card">
-          <div class="stat-label">Entschuldigt</div>
-          <div class="stat-value" id="pd-excused">0</div>
-          <div class="stat-sub">Trainingstage</div>
-        </div>
-        <div class="player-stat-card">
-          <div class="stat-label">Einzeltraining</div>
-          <div class="stat-value" id="pd-et">0</div>
-          <div class="stat-sub">Trainingstage</div>
-        </div>
-        <div class="player-stat-card">
-          <div class="stat-label">Fehltage</div>
-          <div class="stat-value" id="pd-absent">0</div>
-          <div class="stat-sub">ohne Entschuldigung</div>
-        </div>
-        <div class="player-stat-card">
-          <div class="stat-label">Trainingstage</div>
-          <div class="stat-value" id="pd-total-days">0</div>
-          <div class="stat-sub" id="pd-total-days-sub">in der Saison</div>
-        </div>
-        <div class="player-stat-card highlight">
-          <div class="stat-label">Teilnahmequote</div>
-          <div class="stat-value" id="pd-rate">0%</div>
-          <div class="stat-sub">T + ET</div>
-        </div>
+        <div class="player-stat-card"><div class="stat-label">Teilnahmen</div><div class="stat-value" id="pd-attended">0</div><div class="stat-sub" id="pd-attended-sub">von 0 Tagen</div></div>
+        <div class="player-stat-card"><div class="stat-label">Entschuldigt</div><div class="stat-value" id="pd-excused">0</div><div class="stat-sub">Trainingstage</div></div>
+        <div class="player-stat-card"><div class="stat-label">Einzeltraining</div><div class="stat-value" id="pd-et">0</div><div class="stat-sub">Trainingstage</div></div>
+        <div class="player-stat-card"><div class="stat-label">Fehltage</div><div class="stat-value" id="pd-absent">0</div><div class="stat-sub">ohne Entschuldigung</div></div>
+        <div class="player-stat-card"><div class="stat-label">Trainingstage</div><div class="stat-value" id="pd-total-days">0</div><div class="stat-sub" id="pd-total-days-sub">in der Saison</div></div>
+        <div class="player-stat-card highlight"><div class="stat-label">Teilnahmequote</div><div class="stat-value" id="pd-rate">0%</div><div class="stat-sub">T + ET</div></div>
       </div>
       <div class="player-rate-section">
-        <div class="player-rate-header">
-          <span class="rate-title" id="pd-rate-title">Gesamtleistung</span>
-          <span class="rate-percent" id="pd-rate-bar-label">0%</span>
-        </div>
-        <div class="player-rate-bar">
-          <div class="player-rate-bar-fill" id="pd-rate-bar-fill" style="width:0%"></div>
-        </div>
+        <div class="player-rate-header"><span class="rate-title" id="pd-rate-title">Gesamtleistung</span><span class="rate-percent" id="pd-rate-bar-label">0%</span></div>
+        <div class="player-rate-bar"><div class="player-rate-bar-fill" id="pd-rate-bar-fill" style="width:0%"></div></div>
       </div>
       <div class="player-monthly-section">
         <div class="player-monthly-title" id="pd-monthly-title">Monatsübersicht</div>
@@ -688,12 +579,9 @@ tbody tr:last-child td{border-bottom:0}
   </div>
 </div>
 
-<!-- BEARBEITEN / STATUS MODAL -->
 <div id="modal-backdrop" class="modal-backdrop">
   <div class="modal">
-    <h2 id="modal-title"></h2>
-    <p id="modal-description"></p>
-    <div id="modal-content"></div>
+    <h2 id="modal-title"></h2><p id="modal-description"></p><div id="modal-content"></div>
     <div class="modal-actions">
       <button id="modal-delete" class="btn danger" type="button" style="display:none">Entfernen</button>
       <button id="modal-cancel" class="btn" type="button">Abbrechen</button>
@@ -702,14 +590,12 @@ tbody tr:last-child td{border-bottom:0}
   </div>
 </div>
 
-<!-- PIN MODAL -->
 <div id="pin-backdrop" class="modal-backdrop">
   <div class="modal">
     <div class="pin-icon-wrap"><i data-lucide="shield-check"></i></div>
     <h2 id="pin-title" style="text-align:center">Zugriffsschutz</h2>
     <p id="pin-description" style="text-align:center">Bitte gib deinen Master-PIN ein.</p>
-    <input id="pin-input" class="pin-input" type="password" maxlength="10"
-      inputmode="numeric" autocomplete="off" placeholder="••••">
+    <input id="pin-input" class="pin-input" type="password" maxlength="10" inputmode="numeric" autocomplete="off" placeholder="••••">
     <p id="pin-hint" class="pin-hint"></p>
     <div class="modal-actions">
       <button id="pin-cancel" class="btn" type="button">Abbrechen</button>
@@ -774,9 +660,8 @@ function initMatchdays(){
   for(let i = 0; i < TOTAL_MATCHDAYS; i++){
     arr.push({
       matchday: i+1, date:'', time:'', venue:'',
-      home:'', away:'', own:'', opponent:'',
-      league:'STFV 1. KLASSE',
-      isHome: true, homeLogo:'', awayLogo:'', nominations:[]
+      own:'', opponent:'', league:'STFV 1. KLASSE',
+      isHome: true, ownLogo:'', oppLogo:'', nominations:[]
     });
   }
   return arr;
@@ -790,21 +675,8 @@ async function saveMatchdays(){
   await window.dataSdk.saveMatchdays(matchdays);
 }
 
-function isOwnClub(name){
-  return /g(ö|oe|o)sting/i.test(String(name || ''));
-}
-
 function mdOwnOpp(md){
-  let own = String(md.own || '').trim();
-  let opp = String(md.opponent || '').trim();
-  if(!own && !opp){
-    own = String((md.isHome === false ? md.away : md.home) || '').trim();
-    opp = String((md.isHome === false ? md.home : md.away) || '').trim();
-    if(isOwnClub(opp) && !isOwnClub(own)){
-      const tmp = own; own = opp; opp = tmp;
-    }
-  }
-  return { own, opp };
+  return { own: String(md.own || '').trim(), opp: String(md.opponent || '').trim() };
 }
 
 const firebaseSdk = {
@@ -813,11 +685,7 @@ const firebaseSdk = {
       await new Promise((resolve, reject) => {
         onAuthStateChanged(auth, user => {
           if(user){ currentUser = user; resolve(user); }
-          else {
-            signInAnonymously(auth)
-              .then(cred => { currentUser = cred.user; resolve(cred.user); })
-              .catch(reject);
-          }
+          else { signInAnonymously(auth).then(cred => { currentUser = cred.user; resolve(cred.user); }).catch(reject); }
         });
       });
       onValue(ref(db, 'records'), snap => {
@@ -827,10 +695,7 @@ const firebaseSdk = {
         if(ready && view === 'kader' && currentMatchdayIndex !== null) renderNominate();
       });
       return { isOk: true };
-    } catch(e){
-      console.error('Firebase Init Fehler:', e);
-      return { isOk: false };
-    }
+    } catch(e){ console.error('Firebase Init Fehler:', e); return { isOk: false }; }
   },
   async create(record){
     try {
@@ -867,79 +732,36 @@ const firebaseSdk = {
       if(!currentUser){ const c = await signInAnonymously(auth); currentUser = c.user; }
       const snap = await get(ref(db, 'matchdays'));
       const data = snap.val();
-      if(Array.isArray(data) && data.length === TOTAL_MATCHDAYS){
-        return { isOk: true, data };
-      }
+      if(Array.isArray(data) && data.length === TOTAL_MATCHDAYS){ return { isOk: true, data }; }
       return { isOk: true, data: null };
     } catch(e){ console.error('Firebase loadMatchdays Fehler:', e); return { isOk: false, data: null }; }
   }
 };
-
 window.dataSdk = firebaseSdk;
 
-function iconize(){
-  if(typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons();
-}
-
+function iconize(){ if(typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons(); }
 function message(text, ok=false){
   $('message').textContent = text;
   $('message').className = 'message' + (ok ? ' ok' : '');
-  setTimeout(() => {
-    if($('message').textContent === text){
-      $('message').textContent = '';
-      $('message').className = 'message';
-    }
-  }, 3000);
+  setTimeout(() => { if($('message').textContent === text){ $('message').textContent = ''; $('message').className = 'message'; } }, 3000);
 }
-
-function escapeHtml(s){
-  return String(s ?? '').replace(/[&<>"']/g, c =>
-    ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])
-  );
-}
-
-function parseStatuses(row){
-  try { return JSON.parse(row.statuses_json || '{}') || {}; } catch { return {}; }
-}
-
-function players(){
-  return records
-    .filter(r => r.record_type === 'player')
-    .sort((a,b) =>
-      String(a.name).localeCompare(String(b.name),'de') ||
-      String(a.vorname).localeCompare(String(b.vorname),'de')
-    );
-}
-
-function yearForMonth(m){
-  return m >= 6 ? year : year + 1;
-}
-
+function escapeHtml(s){ return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function parseStatuses(row){ try { return JSON.parse(row.statuses_json || '{}') || {}; } catch { return {}; } }
+function players(){ return records.filter(r => r.record_type === 'player').sort((a,b) => String(a.name).localeCompare(String(b.name),'de') || String(a.vorname).localeCompare(String(b.vorname),'de')); }
+function yearForMonth(m){ return m >= 6 ? year : year + 1; }
 function currentDays(){
   const y = yearForMonth(month);
-  return records
-    .filter(r => r.record_type === 'day' &&
-      r.training_date?.startsWith(`${y}-${String(month+1).padStart(2,'0')}-`))
-    .sort((a,b) => a.training_date.localeCompare(b.training_date));
+  return records.filter(r => r.record_type === 'day' && r.training_date?.startsWith(`${y}-${String(month+1).padStart(2,'0')}-`)).sort((a,b) => a.training_date.localeCompare(b.training_date));
 }
-
-function getRateColor(rate){
-  if(rate >= 75) return '#16845c';
-  if(rate >= 50) return '#b77712';
-  return '#c44d4d';
-}
-
+function getRateColor(rate){ if(rate >= 75) return '#16845c'; if(rate >= 50) return '#b77712'; return '#c44d4d'; }
 function setDateBounds(){
   const y = yearForMonth(month);
   const prefix = `${y}-${String(month+1).padStart(2,'0')}`;
   const last = new Date(y, month+1, 0).getDate();
   $('date-input').min = prefix + '-01';
   $('date-input').max = prefix + '-' + String(last).padStart(2,'0');
-  if(!$('date-input').value.startsWith(prefix))
-    $('date-input').value = prefix + '-' +
-      String(Math.min(now.getDate(), last)).padStart(2,'0');
+  if(!$('date-input').value.startsWith(prefix)) $('date-input').value = prefix + '-' + String(Math.min(now.getDate(), last)).padStart(2,'0');
 }
-
 function enqueue(operation, control){
   if(control) control.disabled = true;
   Promise.resolve().then(async () => {
@@ -947,28 +769,22 @@ function enqueue(operation, control){
       const result = await operation();
       if(!result.isOk) message('Speichern fehlgeschlagen.');
       else message('Gespeichert.', true);
-    } catch {
-      message('Fehler beim Speichern.');
-    } finally {
-      if(control) control.disabled = false;
-    }
+    } catch { message('Fehler beim Speichern.'); }
+    finally { if(control) control.disabled = false; }
   });
 }
 
 async function sha256(text){
   const buffer = new TextEncoder().encode(text);
   const hashBuffer = await crypto.subtle.digest('SHA-256', buffer);
-  return Array.from(new Uint8Array(hashBuffer))
-    .map(b => b.toString(16).padStart(2,'0')).join('');
+  return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2,'0')).join('');
 }
-
 async function initFixedPin(){
   if(!localStorage.getItem(FIXED_PIN_HASH_KEY)){
     const hash = await sha256(FIXED_PIN);
     localStorage.setItem(FIXED_PIN_HASH_KEY, hash);
   }
 }
-
 async function verifyPin(pin){
   await initFixedPin();
   const storedHash = localStorage.getItem(FIXED_PIN_HASH_KEY);
@@ -976,47 +792,26 @@ async function verifyPin(pin){
   const inputHash = await sha256(pin);
   return inputHash === storedHash;
 }
-
 function isUnlocked(){
   const session = sessionStorage.getItem(SESSION_KEY);
   if(!session) return false;
-  if(Date.now() - parseInt(session, 10) > SESSION_TIMEOUT){
-    sessionStorage.removeItem(SESSION_KEY);
-    return false;
-  }
+  if(Date.now() - parseInt(session, 10) > SESSION_TIMEOUT){ sessionStorage.removeItem(SESSION_KEY); return false; }
   return true;
 }
-
-function setUnlocked(){
-  sessionStorage.setItem(SESSION_KEY, Date.now().toString());
-  resetInactivityTimer();
-  updateLockUI();
-}
-
-function lock(){
-  sessionStorage.removeItem(SESSION_KEY);
-  clearTimeout(inactivityTimer);
-  updateLockUI();
-}
-
+function setUnlocked(){ sessionStorage.setItem(SESSION_KEY, Date.now().toString()); resetInactivityTimer(); updateLockUI(); }
+function lock(){ sessionStorage.removeItem(SESSION_KEY); clearTimeout(inactivityTimer); updateLockUI(); }
 function resetInactivityTimer(){
   clearTimeout(inactivityTimer);
-  inactivityTimer = setTimeout(() => {
-    if(isUnlocked()){ lock(); message('Automatisch gesperrt.'); }
-  }, SESSION_TIMEOUT);
+  inactivityTimer = setTimeout(() => { if(isUnlocked()){ lock(); message('Automatisch gesperrt.'); } }, SESSION_TIMEOUT);
 }
-
 function updateLockUI(){
   const btn = $('lock-toggle');
   const unlocked = isUnlocked();
   btn.classList.toggle('unlocked', unlocked);
   btn.classList.toggle('locked', !unlocked);
-  btn.innerHTML = unlocked
-    ? '<i data-lucide="lock-open"></i><span>Entsperrt</span>'
-    : '<i data-lucide="lock"></i><span>Gesperrt</span>';
+  btn.innerHTML = unlocked ? '<i data-lucide="lock-open"></i><span>Entsperrt</span>' : '<i data-lucide="lock"></i><span>Gesperrt</span>';
   iconize();
 }
-
 function openPinModal(actionCallback){
   pendingAction = actionCallback;
   $('pin-backdrop').classList.add('open');
@@ -1029,22 +824,10 @@ function openPinModal(actionCallback){
   setTimeout(() => $('pin-input').focus(), 50);
   iconize();
 }
-
-function closePinModal(){
-  $('pin-backdrop').classList.remove('open');
-  $('pin-input').value = '';
-  $('pin-input').classList.remove('error');
-  pendingAction = null;
-}
-
+function closePinModal(){ $('pin-backdrop').classList.remove('open'); $('pin-input').value = ''; $('pin-input').classList.remove('error'); pendingAction = null; }
 async function handlePinSubmit(){
   const pin = $('pin-input').value.trim();
-  if(!pin){
-    $('pin-input').classList.add('error');
-    $('pin-hint').textContent = 'Bitte PIN eingeben.';
-    setTimeout(() => $('pin-input').classList.remove('error'), 400);
-    return;
-  }
+  if(!pin){ $('pin-input').classList.add('error'); $('pin-hint').textContent = 'Bitte PIN eingeben.'; setTimeout(() => $('pin-input').classList.remove('error'), 400); return; }
   const valid = await verifyPin(pin);
   if(valid){
     const action = pendingAction;
@@ -1059,11 +842,7 @@ async function handlePinSubmit(){
     setTimeout(() => $('pin-input').classList.remove('error'), 400);
   }
 }
-
-function requireAuth(actionCallback){
-  if(isUnlocked()){ resetInactivityTimer(); actionCallback(); }
-  else openPinModal(actionCallback);
-}
+function requireAuth(actionCallback){ if(isUnlocked()){ resetInactivityTimer(); actionCallback(); } else openPinModal(actionCallback); }
 
 function closeModal(){
   $('modal-backdrop').classList.remove('open');
@@ -1088,25 +867,14 @@ function openModal(type, data={}){
     const p = data.player;
     $('modal-title').textContent = p ? 'Spieler bearbeiten' : 'Spieler hinzufügen';
     $('modal-description').textContent = 'Trage Name und Vorname ein.';
-    $('modal-content').innerHTML = `
-      <div class="fields">
-        <div><label for="player-name">Name</label><input id="player-name" maxlength="80" value="${escapeHtml(p?.name||'')}"></div>
-        <div><label for="player-first">Vorname</label><input id="player-first" maxlength="80" value="${escapeHtml(p?.vorname||'')}"></div>
-      </div>`;
+    $('modal-content').innerHTML = `<div class="fields"><div><label for="player-name">Name</label><input id="player-name" maxlength="80" value="${escapeHtml(p?.name||'')}"></div><div><label for="player-first">Vorname</label><input id="player-first" maxlength="80" value="${escapeHtml(p?.vorname||'')}"></div></div>`;
     saveBtn.textContent = p ? 'Änderungen speichern' : 'Spieler hinzufügen';
     delBtn.style.display = p ? 'inline-flex' : 'none';
     setTimeout(() => $('player-name').focus(), 50);
   } else if(type === 'status'){
     $('modal-title').textContent = 'Trainingsstatus';
-    $('modal-description').textContent = `${data.player.vorname} ${data.player.name} · ` +
-      new Date(data.date+'T12:00:00').toLocaleDateString('de-DE',{day:'numeric', month:'long', year:'numeric'});
-    $('modal-content').innerHTML = `
-      <div class="status-options">
-        <button type="button" class="status-option" data-choice="T">T</button>
-        <button type="button" class="status-option" data-choice="E">E</button>
-        <button type="button" class="status-option" data-choice="ET">ET</button>
-        <button type="button" class="status-option" data-choice="">−</button>
-      </div>`;
+    $('modal-description').textContent = `${data.player.vorname} ${data.player.name} · ` + new Date(data.date+'T12:00:00').toLocaleDateString('de-DE',{day:'numeric', month:'long', year:'numeric'});
+    $('modal-content').innerHTML = `<div class="status-options"><button type="button" class="status-option" data-choice="T">T</button><button type="button" class="status-option" data-choice="E">E</button><button type="button" class="status-option" data-choice="ET">ET</button><button type="button" class="status-option" data-choice="">−</button></div>`;
     saveBtn.style.display = 'none';
   } else {
     $('modal-title').textContent = 'Trainingstag entfernen?';
@@ -1119,17 +887,10 @@ function openModal(type, data={}){
 $('modal-delete').addEventListener('click', () => {
   if(!modalState) return;
   const delBtn = $('modal-delete');
-  if(delBtn.dataset.confirm !== 'yes'){
-    delBtn.dataset.confirm = 'yes';
-    delBtn.textContent = 'Wirklich entfernen?';
-    return;
-  }
+  if(delBtn.dataset.confirm !== 'yes'){ delBtn.dataset.confirm = 'yes'; delBtn.textContent = 'Wirklich entfernen?'; return; }
   if(modalState.type === 'player' && modalState.player){
     const playerToDelete = modalState.player;
-    requireAuth(() => {
-      enqueue(() => window.dataSdk.delete(playerToDelete), delBtn);
-      closeModal();
-    });
+    requireAuth(() => { enqueue(() => window.dataSdk.delete(playerToDelete), delBtn); closeModal(); });
   }
 });
 
@@ -1137,15 +898,12 @@ function openPlayerDetail(playerId, monthFilter){
   const player = records.find(r => r.__backendId === playerId && r.record_type === 'player');
   if(!player) return;
   const statuses = parseStatuses(player);
-  const allSeasonDays = records
-    .filter(r => r.record_type === 'day')
-    .filter(r => {
-      const d = new Date(r.training_date + 'T12:00:00');
-      const dYear = d.getFullYear();
-      const dMonth = d.getMonth();
-      return (dYear === year && dMonth >= 6) || (dYear === year + 1 && dMonth < 6);
-    })
-    .sort((a,b) => a.training_date.localeCompare(b.training_date));
+  const allSeasonDays = records.filter(r => r.record_type === 'day').filter(r => {
+    const d = new Date(r.training_date + 'T12:00:00');
+    const dYear = d.getFullYear();
+    const dMonth = d.getMonth();
+    return (dYear === year && dMonth >= 6) || (dYear === year + 1 && dMonth < 6);
+  }).sort((a,b) => a.training_date.localeCompare(b.training_date));
 
   let daysToAnalyze = allSeasonDays;
   if(monthFilter !== undefined && monthFilter !== null){
@@ -1157,10 +915,7 @@ function openPlayerDetail(playerId, monthFilter){
   let attended=0, excused=0, et=0, absent=0;
   daysToAnalyze.forEach(d => {
     const s = statuses[d.training_date];
-    if(s==='T') attended++;
-    else if(s==='E') excused++;
-    else if(s==='ET') et++;
-    else absent++;
+    if(s==='T') attended++; else if(s==='E') excused++; else if(s==='ET') et++; else absent++;
   });
 
   const totalDays = daysToAnalyze.length;
@@ -1209,11 +964,7 @@ function openPlayerDetail(playerId, monthFilter){
         if(s==='T'){ badgeClass='t'; badgeText='T'; }
         else if(s==='E'){ badgeClass='e'; badgeText='E'; }
         else if(s==='ET'){ badgeClass='et'; badgeText='ET'; }
-        return `<div class="player-month-card has-data">
-          <div class="month-name">${dayLabel} ${weekday[date.getDay()]}</div>
-          <div class="month-stats"><span class="legend-badge ${badgeClass}" style="display:inline-grid">${badgeText}</span></div>
-          <div class="month-rate">${s||'Fehlt'}</div>
-        </div>`;
+        return `<div class="player-month-card has-data"><div class="month-name">${dayLabel} ${weekday[date.getDay()]}</div><div class="month-stats"><span class="legend-badge ${badgeClass}" style="display:inline-grid">${badgeText}</span></div><div class="month-rate">${s||'Fehlt'}</div></div>`;
       }).join('');
     }
   } else {
@@ -1224,46 +975,23 @@ function openPlayerDetail(playerId, monthFilter){
       const daysInMonth = allSeasonDays.filter(d => d.training_date.startsWith(mStr));
       if(daysInMonth.length === 0) continue;
       let mAttended=0, mEt=0;
-      daysInMonth.forEach(d => {
-        const s = statuses[d.training_date];
-        if(s==='T') mAttended++;
-        else if(s==='ET') mEt++;
-      });
-      monthlyData.push({
-        name: monthNamesShort[m],
-        days: daysInMonth.length,
-        attended: mAttended,
-        et: mEt,
-        rate: daysInMonth.length ? Math.round(((mAttended+mEt)/daysInMonth.length)*100) : 0
-      });
+      daysInMonth.forEach(d => { const s = statuses[d.training_date]; if(s==='T') mAttended++; else if(s==='ET') mEt++; });
+      monthlyData.push({ name: monthNamesShort[m], days: daysInMonth.length, attended: mAttended, et: mEt, rate: daysInMonth.length ? Math.round(((mAttended+mEt)/daysInMonth.length)*100) : 0 });
     }
-    $('pd-monthly-grid').innerHTML = monthlyData.map(m =>
-      `<div class="player-month-card has-data">
-        <div class="month-name">${m.name}</div>
-        <div class="month-stats">${m.attended+m.et}/${m.days}</div>
-        <div class="month-rate" style="color:${getRateColor(m.rate)}">${m.rate}%</div>
-      </div>`
-    ).join('') || '<div style="color:rgba(255,255,255,0.4);grid-column:1/-1;text-align:center;padding:20px">Keine Trainingstage in dieser Saison</div>';
+    $('pd-monthly-grid').innerHTML = monthlyData.map(m => `<div class="player-month-card has-data"><div class="month-name">${m.name}</div><div class="month-stats">${m.attended+m.et}/${m.days}</div><div class="month-rate" style="color:${getRateColor(m.rate)}">${m.rate}%</div></div>`).join('') || '<div style="color:rgba(255,255,255,0.4);grid-column:1/-1;text-align:center;padding:20px">Keine Trainingstage in dieser Saison</div>';
   }
 
   $('player-detail-backdrop').classList.add('open');
   iconize();
 }
 
-function closePlayerDetail(){
-  $('player-detail-backdrop').classList.remove('open');
-}
-
+function closePlayerDetail(){ $('player-detail-backdrop').classList.remove('open'); }
 $('player-detail-close').addEventListener('click', closePlayerDetail);
-$('player-detail-backdrop').addEventListener('click', e => {
-  if(e.target === $('player-detail-backdrop')) closePlayerDetail();
-});
+$('player-detail-backdrop').addEventListener('click', e => { if(e.target === $('player-detail-backdrop')) closePlayerDetail(); });
 function renderOverview(ps){
   try {
     let headHtml = '<tr><th class="name-cell" scope="col">Name</th><th class="first-cell" scope="col">Vorname</th>';
-    for(const m of seasonMonthOrder){
-      headHtml += `<th class="day-col" scope="col">${monthNamesShort[m]}</th>`;
-    }
+    for(const m of seasonMonthOrder){ headHtml += `<th class="day-col" scope="col">${monthNamesShort[m]}</th>`; }
     headHtml += '<th class="rate-col" scope="col">Saisonquote</th></tr>';
     $('overview-head').innerHTML = headHtml;
     const seasonLabel = `${year}/${String(year+1).slice(-2)}`;
@@ -1287,29 +1015,19 @@ function renderOverview(ps){
           playerAttended += mAttended;
           playerDays += daysInMonth.length;
           monthCells += `<td class="day-col"><span style="font-weight:700">${mAttended}/${daysInMonth.length}</span></td>`;
-        } else {
-          monthCells += `<td class="day-col" style="color:#b4c0be">–</td>`;
-        }
+        } else { monthCells += `<td class="day-col" style="color:#b4c0be">–</td>`; }
       }
       globalAttended += playerAttended;
       globalDays += playerDays;
       const totalRate = playerDays > 0 ? Math.round((playerAttended/playerDays)*100) : 0;
       const rateColor = getRateColor(totalRate);
-      return `<tr>
-        <td class="name-cell" data-player-id="${escapeHtml(p.__backendId)}">${escapeHtml(p.name)}</td>
-        <td class="first-cell" data-player-id="${escapeHtml(p.__backendId)}">${escapeHtml(p.vorname)}</td>
-        ${monthCells}
-        <td class="rate-col"><div class="rate-wrap"><div class="rate-track"><div class="rate-fill" style="width:${totalRate}%;background:${rateColor}"></div></div><span class="rate-value" style="color:${rateColor}">${totalRate}%</span></div></td>
-      </tr>`;
+      return `<tr><td class="name-cell" data-player-id="${escapeHtml(p.__backendId)}">${escapeHtml(p.name)}</td><td class="first-cell" data-player-id="${escapeHtml(p.__backendId)}">${escapeHtml(p.vorname)}</td>${monthCells}<td class="rate-col"><div class="rate-wrap"><div class="rate-track"><div class="rate-fill" style="width:${totalRate}%;background:${rateColor}"></div></div><span class="rate-value" style="color:${rateColor}">${totalRate}%</span></div></td></tr>`;
     }).join('');
 
     $('overview-body').innerHTML = bodyHtml;
     const globalRate = globalDays > 0 ? Math.round((globalAttended/globalDays)*100) : 0;
     return { days: globalDays, rate: globalRate };
-  } catch(e){
-    console.error('renderOverview Fehler:', e);
-    return { days:0, rate:0 };
-  }
+  } catch(e){ console.error('renderOverview Fehler:', e); return { days:0, rate:0 }; }
 }
 
 function render(){
@@ -1318,6 +1036,7 @@ function render(){
     const days = currentDays();
     const overall = renderOverview(ps);
     const seasonLabel = `${year}/${String(year+1).slice(-2)}`;
+
     $('overview-panel').style.display = showAll ? '' : 'none';
     $('attendance-panel').style.display = showAll ? 'none' : '';
     $('training-actions').style.display = showAll ? 'none' : '';
@@ -1424,12 +1143,8 @@ async function init(){
   ready = result.isOk;
   if(ready){
     const mdResult = await window.dataSdk.loadMatchdays();
-    if(mdResult.isOk && mdResult.data){
-      matchdays = mdResult.data;
-      console.log('Matchdays aus Firebase geladen ✅');
-    } else {
-      console.log('Keine Matchdays in Firebase');
-    }
+    if(mdResult.isOk && mdResult.data){ matchdays = mdResult.data; console.log('Matchdays aus Firebase geladen ✅'); }
+    else { console.log('Keine Matchdays in Firebase'); }
   }
   if(!ready) message('Firebase Verbindung fehlgeschlagen.');
 
@@ -1445,16 +1160,18 @@ async function init(){
     setDateBounds();
     render();
   });
+
   $('add-day').addEventListener('click', () => requireAuth(async () => {
     const date = $('date-input').value;
     if(!date) return message('Bitte ein Datum wählen.');
-    if(records.find(r => r.record_type==='day' && r.training_date===date))
-      return message('Dieser Tag ist bereits eingetragen.');
+    if(records.find(r => r.record_type==='day' && r.training_date===date)) return message('Dieser Tag ist bereits eingetragen.');
     enqueue(() => window.dataSdk.create({record_type:'day', training_date:date}), $('add-day'));
   }));
+
   $('add-player').addEventListener('click', () => requireAuth(() => openModal('player')));
   $('modal-cancel').addEventListener('click', closeModal);
   $('modal-backdrop').addEventListener('click', e => { if(e.target === $('modal-backdrop')) closeModal(); });
+
   $('modal-save').addEventListener('click', () => requireAuth(async () => {
     if(!modalState) return;
     if(modalState.type === 'player'){
@@ -1493,10 +1210,7 @@ async function init(){
       return;
     }
     const rd = e.target.closest('[data-remove-day]');
-    if(rd){
-      requireAuth(() => openModal('removeDay', {dayId: rd.dataset.removeDay}));
-      return;
-    }
+    if(rd){ requireAuth(() => openModal('removeDay', {dayId: rd.dataset.removeDay})); return; }
     const so = e.target.closest('[data-choice]');
     if(so && modalState?.type === 'status'){
       const choice = so.dataset.choice;
@@ -1525,10 +1239,7 @@ async function init(){
     if(mc){ openMatchdayDetail(+mc.dataset.mdIndex); return; }
   });
 
-  $('lock-toggle').addEventListener('click', () => {
-    if(isUnlocked()) lock();
-    else openPinModal(() => {});
-  });
+  $('lock-toggle').addEventListener('click', () => { if(isUnlocked()) lock(); else openPinModal(() => {}); });
   $('pin-submit').addEventListener('click', handlePinSubmit);
   $('pin-cancel').addEventListener('click', closePinModal);
   $('pin-backdrop').addEventListener('click', e => { if(e.target === $('pin-backdrop')) closePinModal(); });
@@ -1565,21 +1276,12 @@ async function init(){
     $('m-opponent').value = opp;
     $('m-league').value = md.league || 'STFV 1. KLASSE';
 
-    const homePrev = $('home-logo-prev');
-    const awayPrev = $('away-logo-prev');
-    // ✅ FIX: Logos basierend auf isHome korrekt zuordnen
-    if(md.isHome){
-      homePrev.src = md.homeLogo || '';
-      homePrev.style.display = md.homeLogo ? 'block' : 'none';
-      awayPrev.src = md.awayLogo || '';
-      awayPrev.style.display = md.awayLogo ? 'block' : 'none';
-    } else {
-      // Auswärtsspiel: homeLogo = Gegner, awayLogo = wir
-      homePrev.src = md.awayLogo || '';
-      homePrev.style.display = md.awayLogo ? 'block' : 'none';
-      awayPrev.src = md.homeLogo || '';
-      awayPrev.style.display = md.homeLogo ? 'block' : 'none';
-    }
+    const ownPrev = $('own-logo-prev');
+    const oppPrev = $('opp-logo-prev');
+    if(md.ownLogo){ ownPrev.src = md.ownLogo; ownPrev.style.display = 'block'; }
+    else { ownPrev.src = ''; ownPrev.style.display = 'none'; }
+    if(md.oppLogo){ oppPrev.src = md.oppLogo; oppPrev.style.display = 'block'; }
+    else { oppPrev.src = ''; oppPrev.style.display = 'none'; }
 
     $('matchday-overview').classList.add('hidden');
     $('matchday-detail').classList.add('active');
@@ -1604,35 +1306,32 @@ async function init(){
     });
   }
 
-  $('m-home-logo').addEventListener('change', e => {
+  $('m-own-logo').addEventListener('change', e => {
     const file = e.target.files[0];
     if(!file) return;
     if(file.size > 400*1024){ message('Logo zu groß – max. 400 KB.'); e.target.value = ''; return; }
     requireAuth(async () => {
       const b64 = await fileToBase64(file);
       if(currentMatchdayIndex !== null){
-        const md = matchdays[currentMatchdayIndex];
-        // ✅ FIX: Immer in homeLogo speichern, Zuordnung passiert beim Speichern
-        md.homeLogo = b64;
-        $('home-logo-prev').src = b64;
-        $('home-logo-prev').style.display = 'block';
+        matchdays[currentMatchdayIndex].ownLogo = b64;
+        $('own-logo-prev').src = b64;
+        $('own-logo-prev').style.display = 'block';
         await saveMatchdays();
         message('Logo gespeichert.', true);
       }
     });
   });
 
-  $('m-away-logo').addEventListener('change', e => {
+  $('m-opp-logo').addEventListener('change', e => {
     const file = e.target.files[0];
     if(!file) return;
     if(file.size > 400*1024){ message('Logo zu groß – max. 400 KB.'); e.target.value = ''; return; }
     requireAuth(async () => {
       const b64 = await fileToBase64(file);
       if(currentMatchdayIndex !== null){
-        const md = matchdays[currentMatchdayIndex];
-        md.awayLogo = b64;
-        $('away-logo-prev').src = b64;
-        $('away-logo-prev').style.display = 'block';
+        matchdays[currentMatchdayIndex].oppLogo = b64;
+        $('opp-logo-prev').src = b64;
+        $('opp-logo-prev').style.display = 'block';
         await saveMatchdays();
         message('Logo gespeichert.', true);
       }
@@ -1649,9 +1348,6 @@ async function init(){
     md.league   = $('m-league').value.trim();
     md.own      = $('m-own').value.trim();
     md.opponent = $('m-opponent').value.trim();
-    // ✅ FIX: home/away für Poster-Logik setzen
-    md.home = md.isHome ? md.own : md.opponent;
-    md.away = md.isHome ? md.opponent : md.own;
     saveMatchdays();
     message('Spieltag gespeichert.', true);
     renderMatchdayOverview();
@@ -1670,16 +1366,10 @@ async function init(){
         const id = chk.dataset.nomId;
         if(wantChecked){
           if(!md.nominations.find(n => n.id === id)){
-            if(md.nominations.length >= MAX_NOM){
-              message(`Maximal ${MAX_NOM} Spieler erlaubt.`);
-              renderNominate();
-              return;
-            }
+            if(md.nominations.length >= MAX_NOM){ message(`Maximal ${MAX_NOM} Spieler erlaubt.`); renderNominate(); return; }
             md.nominations.push({id, number:''});
           }
-        } else {
-          md.nominations = md.nominations.filter(n => n.id !== id);
-        }
+        } else { md.nominations = md.nominations.filter(n => n.id !== id); }
         renderNominate();
         saveMatchdays();
         message('Nominierung gespeichert.', true);
@@ -1695,15 +1385,12 @@ async function init(){
         if(!md) return;
         if(!md.nominations) md.nominations = [];
         const nom = md.nominations.find(n => n.id === id);
-        if(nom){
-          nom.number = val;
-          saveMatchdays();
-          message('Trikotnummer gespeichert.', true);
-        }
+        if(nom){ nom.number = val; saveMatchdays(); message('Trikotnummer gespeichert.', true); }
       });
     }
   });
 
+  // ===== POSTER GENERIEREN =====
   $('gen-poster').addEventListener('click', () => {
     if(currentMatchdayIndex === null) return;
     const md = currentMatchday();
@@ -1712,9 +1399,9 @@ async function init(){
     const content = $('poster-content');
     const bgLogo = $('poster-bg-logo');
 
-    // ✅ FIX: homeLogo ist IMMER das Logo des Heimvereins
-    if(md.homeLogo){
-      bgLogo.innerHTML = `<img src="${md.homeLogo}" alt="">`;
+    // ✅ Hintergrund-Logo: IMMER dein Vereins-Logo
+    if(md.ownLogo){
+      bgLogo.innerHTML = `<img src="${md.ownLogo}" alt="">`;
       bgLogo.style.display = 'grid';
     } else {
       bgLogo.innerHTML = '';
@@ -1741,23 +1428,22 @@ async function init(){
     const playerRow = nom => {
       const player = records.find(r => r.__backendId === nom.id);
       if(!player) return '';
-      return `<div class="p-row">
-        <span class="p-num">${escapeHtml(nom.number||'–')}</span>
-        <span class="p-name">${escapeHtml(player.vorname)} ${escapeHtml(player.name)}</span>
-      </div>`;
+      return `<div class="p-row"><span class="p-num">${escapeHtml(nom.number||'–')}</span><span class="p-name">${escapeHtml(player.vorname)} ${escapeHtml(player.name)}</span></div>`;
     };
 
+    // ✅ Klare Logo-Zuordnung
     const ownName  = md.own || 'Dein Verein';
     const oppName  = md.opponent || 'Gegner';
-    // ✅ FIX: homeLogo = Logo des Heimvereins, awayLogo = Logo des Gastvereins
-    const homeLogo = md.homeLogo;
-    const awayLogo = md.awayLogo;
+    const ownLogo  = md.ownLogo;
+    const oppLogo  = md.oppLogo;
 
-    const leftName  = md.home;   // Heimverein (links)
-    const rightName = md.away;   // Gastverein (rechts)
-    const leftLogo  = homeLogo;  // Logo Heimverein
-    const rightLogo = awayLogo;  // Logo Gastverein
+    // Links = Heimverein, Rechts = Gastverein
+    const leftName  = md.isHome ? ownName : oppName;
+    const leftLogo  = md.isHome ? ownLogo : oppLogo;
     const leftTag   = 'Heim';
+
+    const rightName = md.isHome ? oppName : ownName;
+    const rightLogo = md.isHome ? oppLogo : ownLogo;
     const rightTag  = 'Gast';
 
     const logoHtml = (src, name) => src
@@ -1800,126 +1486,102 @@ async function init(){
   });
 
   // ===== POSTER HERUNTERLADEN (Robuster Fix) =====
-$('download-poster').addEventListener('click', async () => {
-  if($('poster-content').querySelector('.p-empty')){
-    message('Bitte zuerst die Kaderliste generieren.');
-    return;
-  }
-  const btn = $('download-poster');
-  btn.disabled = true;
-  btn.innerHTML = '⏳ Wird erstellt...';
-  let clone = null;
-  try {
-    if(typeof html2canvas === 'undefined'){
-      throw new Error('html2canvas nicht geladen.');
+  $('download-poster').addEventListener('click', async () => {
+    if($('poster-content').querySelector('.p-empty')){
+      message('Bitte zuerst die Kaderliste generieren.');
+      return;
     }
+    const btn = $('download-poster');
+    btn.disabled = true;
+    btn.innerHTML = '⏳ Wird erstellt...';
+    let cloneContainer = null;
 
-    // Original-Poster kurz verstecken, damit Klon darüber liegt
-    const originalPoster = $('poster');
-    const originalDisplay = originalPoster.style.display;
-    originalPoster.style.visibility = 'hidden';
+    try {
+      if(typeof html2canvas === 'undefined'){ throw new Error('html2canvas nicht geladen.'); }
 
-    clone = originalPoster.cloneNode(true);
-    clone.removeAttribute('id');
-    clone.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
-    clone.removeAttribute('data-size');
+      const originalPoster = $('poster');
 
-    // SVG-Icons entfernen (verursachen Range-Fehler)
-    clone.querySelectorAll('svg, [data-lucide]').forEach(svg => svg.remove());
+      // ✅ Container für den Klon erstellen
+      cloneContainer = document.createElement('div');
+      cloneContainer.style.cssText =
+        'position:fixed !important;' +
+        'left:0 !important;' +
+        'top:0 !important;' +
+        'width:1080px !important;' +
+        'height:1080px !important;' +
+        'z-index:99999 !important;' +
+        'pointer-events:none !important;' +
+        'overflow:hidden !important;';
+      document.body.appendChild(cloneContainer);
 
-    // ✅ FIX: Klon ÜBER dem Original positionieren
-    // opacity:0.01 (NICHT 0!) - html2canvas rendert das, aber es ist unsichtbar
-    clone.style.cssText =
-      'position:absolute !important;' +
-      'left:0 !important;' +
-      'top:0 !important;' +
-      'width:1080px !important;' +
-      'height:1080px !important;' +
-      'min-width:1080px !important;' +
-      'max-width:none !important;' +
-      'min-height:1080px !important;' +
-      'aspect-ratio:auto !important;' +
-      'margin:0 !important;' +
-      'padding:0 !important;' +
-      'border-radius:0 !important;' +
-      'box-shadow:none !important;' +
-      'transform:none !important;' +
-      'scale:1 !important;' +
-      'overflow:hidden !important;' +
-      'z-index:99999 !important;' +
-      'opacity:0.01 !important;' +
-      'pointer-events:none !important;' +
-      'display:block !important;';
+      const clone = originalPoster.cloneNode(true);
+      clone.removeAttribute('id');
+      clone.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
+      clone.removeAttribute('data-size');
 
-    document.body.appendChild(clone);
+      clone.style.cssText =
+        'width:1080px !important;' +
+        'height:1080px !important;' +
+        'position:absolute !important;' +
+        'left:0 !important;' +
+        'top:0 !important;' +
+        'margin:0 !important;' +
+        'padding:0 !important;' +
+        'border-radius:0 !important;' +
+        'box-shadow:none !important;' +
+        'transform:none !important;' +
+        'scale:1 !important;' +
+        'aspect-ratio:auto !important;' +
+        'display:block !important;';
 
-    // Warten bis Fonts geladen sind
-    if(document.fonts && document.fonts.ready){
-      await document.fonts.ready;
+      // SVGs entfernen
+      clone.querySelectorAll('svg, [data-lucide]').forEach(svg => svg.remove());
+
+      cloneContainer.appendChild(clone);
+
+      if(document.fonts && document.fonts.ready){ await document.fonts.ready; }
+      await new Promise(r => setTimeout(r, 500));
+
+      console.log('Clone-Größe:', clone.offsetWidth, 'x', clone.offsetHeight);
+
+      const canvas = await html2canvas(clone, {
+        scale: 2,
+        useCORS: true,
+        backgroundColor: '#0a0f0e',
+        logging: false,
+        width: 1080,
+        height: 1080,
+        windowWidth: 1080,
+        windowHeight: 1080,
+        scrollX: 0,
+        scrollY: 0,
+        x: 0,
+        y: 0,
+        foreignObjectRendering: false,
+        allowTaint: true
+      });
+
+      console.log('Canvas erstellt:', canvas.width, 'x', canvas.height);
+
+      const link = document.createElement('a');
+      link.download = `kader-spieltag-${currentMatchdayIndex !== null ? matchdays[currentMatchdayIndex].matchday : 'poster'}.png`;
+      link.href = canvas.toDataURL('image/png', 1.0);
+      link.click();
+
+      message('Poster heruntergeladen!', true);
+    } catch(e){
+      console.error('Download Fehler:', e);
+      message('Download fehlgeschlagen: ' + e.message);
+    } finally {
+      if(cloneContainer) cloneContainer.remove();
+      btn.disabled = false;
+      btn.innerHTML = '<i data-lucide="download"></i> PNG herunterladen';
+      iconize();
     }
-    // Längere Wartezeit für Mobile
-    await new Promise(r => setTimeout(r, 500));
-
-    console.log('Starte html2canvas mit Clone-Größe:', clone.offsetWidth, 'x', clone.offsetHeight);
-
-    const canvas = await html2canvas(clone, {
-      scale: 2,
-      useCORS: true,
-      backgroundColor: '#0a0f0e',
-      logging: true,
-      width: 1080,
-      height: 1080,
-      windowWidth: 1080,
-      windowHeight: 1080,
-      scrollX: 0,
-      scrollY: 0,
-      x: 0,
-      y: 0,
-      foreignObjectRendering: false,
-      removeContainer: true,
-      allowTaint: true,
-      // ✅ FIX: Explizite Optionen für Mobile
-      onclone: function(clonedDoc) {
-        console.log('Clone erfolgreich erstellt');
-      }
-    });
-
-    console.log('Canvas erstellt:', canvas.width, 'x', canvas.height);
-
-    // Original wieder sichtbar machen
-    originalPoster.style.visibility = originalDisplay;
-
-    // Download
-    const link = document.createElement('a');
-    link.download = `kader-spieltag-${
-      currentMatchdayIndex !== null
-        ? matchdays[currentMatchdayIndex].matchday
-        : 'poster'
-    }.png`;
-    link.href = canvas.toDataURL('image/png', 1.0);
-    link.style.display = 'none';
-    document.body.appendChild(link);
-    link.click();
-
-    setTimeout(() => {
-      if(link.parentNode) document.body.removeChild(link);
-    }, 500);
-
-    message('Poster heruntergeladen!', true);
-  } catch(e){
-    console.error('Download Fehler:', e);
-    message('Download fehlgeschlagen: ' + e.message);
-  } finally {
-    if(clone) clone.remove();
-    btn.disabled = false;
-    btn.innerHTML = '<i data-lucide="download"></i> PNG herunterladen';
-    iconize();
-  }
-});
+  });
 
 } // ← Ende init()
 
-// ===== START =====
 init().then(() => {
   render();
   renderMatchdayOverview();
