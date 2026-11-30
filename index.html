@@ -246,7 +246,6 @@ tbody tr:last-child td{border-bottom:0}
 .player-modal{background:linear-gradient(135deg,#0a0f0e 0%,#142b38 50%,#0a0f0e 100%);border-radius:24px;padding:0;width:min(100%,680px);max-height:90vh;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,0.6);border:1px solid rgba(255,255,255,0.1);animation:slideUp 0.3s ease;position:relative}
 .player-modal::before{content:"";position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle at 30% 20%,rgba(33,166,122,0.2) 0%,transparent 50%),radial-gradient(circle at 70% 80%,rgba(33,166,122,0.1) 0%,transparent 50%);pointer-events:none}
 .player-modal>*{position:relative;z-index:1}
-/* ✅ FIX: Platz rechts für Schließen-Button, damit Badge nicht überlappt */
 .player-modal-header{padding:32px 70px 24px 36px;border-bottom:1px solid rgba(255,255,255,0.1);display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;row-gap:8px}
 .player-modal-header .player-info{flex:1;min-width:150px}
 .player-modal-header .player-name{font-family:"Orbitron",sans-serif;font-size:32px;font-weight:900;letter-spacing:2px;background:linear-gradient(90deg,#fff,#21a67a);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin:0 0 6px;text-transform:uppercase;overflow-wrap:anywhere}
@@ -305,7 +304,6 @@ tbody tr:last-child td{border-bottom:0}
 .pin-hint{text-align:center;color:var(--muted);font-size:12px;margin-top:10px}
 .pin-icon-wrap{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#e9f8f1;color:#16845c;margin:0 auto 15px}
 .pin-icon-wrap svg{width:26px;height:26px}
-
 /* ============================================================
    ✅ MOBILE OPTIMIERUNG
    ============================================================ */
@@ -324,7 +322,6 @@ tbody tr:last-child td{border-bottom:0}
   .hero-mark{display:none}
   .view-tabs{margin:18px 0 14px}
   .view-tabs .tab{flex:1;justify-content:center;height:44px;padding:0 10px}
-  /* Toolbar: keine überlappenden Buttons mehr */
   .toolbar{flex-direction:column;align-items:stretch;gap:12px;margin:20px 0 14px}
   .toolbar-left,.toolbar-right{width:100%}
   .period-fields{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -340,11 +337,9 @@ tbody tr:last-child td{border-bottom:0}
   .panel-head{padding:16px 14px}
   .panel-foot{padding:12px 14px}
   .top-note span:not(.lock-btn){display:none}
-  /* Namensspalte bleibt beim Scrollen sichtbar */
   th.name-cell{position:sticky;left:0;z-index:3;background:#f8faf9}
   td.name-cell{position:sticky;left:0;z-index:2;background:#fff;box-shadow:4px 0 6px rgba(20,43,56,.06)}
   td.name-cell:hover{background:#e9f8f1}
-  /* Matchday-Header stapeln statt überlappen */
   .matchday-overview-header{flex-direction:column;align-items:flex-start;gap:14px}
   .matchday-overview-header h2{font-size:20px}
   .matchday-stats{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -357,32 +352,31 @@ tbody tr:last-child td{border-bottom:0}
   .kader-actions{flex-direction:column}
   .kader-actions .glass-btn{width:100%;height:48px}
   .kader-form .glass-btn{width:100%}
-  /* Poster-Vorschau mobil: rechteckig, nichts wird abgeschnitten.
-     Der PNG-Export bleibt immer quadratisch 1080×1080 (Clone). */
-  .poster-stage .poster{aspect-ratio:auto}
-  .poster-stage .poster .content{height:auto;padding:24px 18px}
-  .poster-stage .poster .p-league{font-size:12px;letter-spacing:2px}
-  .poster-stage .poster .p-trophy{font-size:24px}
-  .poster-stage .poster .p-title{font-size:clamp(38px,12vw,72px);letter-spacing:4px}
-  .poster-stage .poster .p-matchday{font-size:12px;letter-spacing:2px}
-  .poster-stage .poster .p-match-info{padding:12px 14px;gap:10px}
-  .poster-stage .poster .p-match-info .info-block{flex:1}
-  .poster-stage .poster .p-match-info .info-label{font-size:7px;letter-spacing:1px}
-  .poster-stage .poster .p-match-info .info-value{font-size:10px}
-  .poster-stage .poster .p-match-info .info-value.time{font-size:12px}
-  .poster-stage .poster .p-teams{gap:12px}
-  .poster-stage .poster .p-logo{width:64px;height:64px}
-  .poster-stage .poster .p-logo img{width:52px;height:52px}
-  .poster-stage .poster .p-logo .logo-fallback{font-size:24px}
-  .poster-stage .poster .p-vs{width:40px;height:40px;font-size:14px;border-width:2px}
-  .poster-stage .poster .p-team-name{font-size:10px;letter-spacing:1px;line-height:1.25}
-  .poster-stage .poster .p-team-tag{font-size:7px}
-  .poster-stage .poster .p-players{gap:0 12px}
-  .poster-stage .poster .p-col{gap:6px!important}
-  .poster-stage .poster .p-row{padding:8px 10px!important;gap:8px!important;border-radius:8px}
-  .poster-stage .poster .p-num{font-size:14px!important;min-width:22px!important}
-  .poster-stage .poster .p-name{font-size:11px!important;letter-spacing:.3px}
-  .poster-stage .poster .p-empty{padding:30px;font-size:14px}
+  /* ✅ FIX: Mobile-Styles nur für #poster (mit ID), nicht für Klone */
+  #poster{aspect-ratio:auto}
+  #poster .content{height:auto;padding:24px 18px}
+  #poster .p-league{font-size:12px;letter-spacing:2px}
+  #poster .p-trophy{font-size:24px}
+  #poster .p-title{font-size:clamp(38px,12vw,72px);letter-spacing:4px}
+  #poster .p-matchday{font-size:12px;letter-spacing:2px}
+  #poster .p-match-info{padding:12px 14px;gap:10px}
+  #poster .p-match-info .info-block{flex:1}
+  #poster .p-match-info .info-label{font-size:7px;letter-spacing:1px}
+  #poster .p-match-info .info-value{font-size:10px}
+  #poster .p-match-info .info-value.time{font-size:12px}
+  #poster .p-teams{gap:12px}
+  #poster .p-logo{width:64px;height:64px}
+  #poster .p-logo img{width:52px;height:52px}
+  #poster .p-logo .logo-fallback{font-size:24px}
+  #poster .p-vs{width:40px;height:40px;font-size:14px;border-width:2px}
+  #poster .p-team-name{font-size:10px;letter-spacing:1px;line-height:1.25}
+  #poster .p-team-tag{font-size:7px}
+  #poster .p-players{gap:0 12px}
+  #poster .p-col{gap:6px!important}
+  #poster .p-row{padding:8px 10px!important;gap:8px!important;border-radius:8px}
+  #poster .p-num{font-size:14px!important;min-width:22px!important}
+  #poster .p-name{font-size:11px!important;letter-spacing:.3px}
+  #poster .p-empty{padding:30px;font-size:14px}
 }
 @media(max-width:600px){
   .kader-form .fields{grid-template-columns:1fr}
@@ -563,7 +557,6 @@ tbody tr:last-child td{border-bottom:0}
             <label for="m-venue">Spielort</label>
             <input id="m-venue" maxlength="40" placeholder="Sportplatz Peggau">
           </div>
-          <!-- ✅ FIX: Gegner-Logik – eigene Felder, unabhängig von H/A -->
           <div>
             <label for="m-own">Dein Verein</label>
             <input id="m-own" maxlength="40" placeholder="ASV Gösting">
@@ -626,7 +619,6 @@ tbody tr:last-child td{border-bottom:0}
 
 <p id="message" class="message"></p>
 </main>
-
 <!-- SPIELER DETAIL MODAL -->
 <div id="player-detail-backdrop" class="player-modal-backdrop" role="dialog" aria-modal="true">
   <div class="player-modal">
@@ -805,21 +797,16 @@ async function saveMatchdays(){
 }
 
 // ===== ✅ GEGNER-LOGIK =====
-// Erkennt den eigenen Verein (Sicherheitsnetz für alte Daten)
 function isOwnClub(name){
   return /g(ö|oe|o)sting/i.test(String(name || ''));
 }
 
-// Liefert IMMER {own, opp} – der Gegner ist nie der eigene Verein.
-// Neue Daten: own/opponent-Felder. Alte Daten: aus home/away + H/A ableiten,
-// inkl. automatischer Korrektur falls Gösting falsch zugeordnet war.
 function mdOwnOpp(md){
   let own = String(md.own || '').trim();
   let opp = String(md.opponent || '').trim();
   if(!own && !opp){
     own = String((md.isHome === false ? md.away : md.home) || '').trim();
     opp = String((md.isHome === false ? md.home : md.away) || '').trim();
-    // Falls eigener Verein als "Gegner" erkannt wurde → tauschen
     if(isOwnClub(opp) && !isOwnClub(own)){
       const tmp = own; own = opp; opp = tmp;
     }
@@ -1094,7 +1081,6 @@ async function handlePinSubmit(){
   }
   const valid = await verifyPin(pin);
   if(valid){
-    // ✅ FIX: Aktion VOR dem Schließen merken
     const action = pendingAction;
     setUnlocked();
     closePinModal();
@@ -1342,7 +1328,6 @@ $('player-detail-close').addEventListener('click', closePlayerDetail);
 $('player-detail-backdrop').addEventListener('click', e => {
   if(e.target === $('player-detail-backdrop')) closePlayerDetail();
 });
-
 // ===== RENDER ÜBERSICHT – SAISON (Jul → Jun) =====
 function renderOverview(ps){
   try {
@@ -1554,7 +1539,6 @@ function renderMatchdayOverview(){
     const locationLabel =
       md.isHome === true ? 'H' : md.isHome === false ? 'A' : '?';
 
-    // ✅ FIX: Kachel zeigt IMMER den Gegner – nie den eigenen Verein
     const opponentHtml = opp
       ? `<span class="vs-label">${md.isHome === false ? '@' : 'vs'}</span>` +
         `<span class="opp-name">${escapeHtml(opp)}</span>`
@@ -1821,7 +1805,6 @@ async function init(){
     $('m-date').value = md.date || '';
     $('m-time').value = md.time || '';
     $('m-venue').value = md.venue || '';
-    // ✅ FIX: Eigener Verein + Gegner getrennt – unabhängig von H/A
     $('m-own').value = own;
     $('m-opponent').value = opp;
     $('m-league').value = md.league || 'STFV 1. KLASSE';
@@ -1920,7 +1903,6 @@ async function init(){
     md.venue    = $('m-venue').value.trim();
     md.league   = $('m-league').value.trim();
 
-    // ✅ FIX: Gegner bleibt immer der Gegner – H/A bestimmt nur Platzierung
     md.own      = $('m-own').value.trim();
     md.opponent = $('m-opponent').value.trim();
     md.home     = md.isHome ? md.own : md.opponent;
@@ -1937,7 +1919,6 @@ async function init(){
 
     const chk = e.target.closest('.nom-check');
     if(chk){
-      // ✅ FIX: Wunsch-Zustand merken, bevor zurückgesetzt wird
       const wantChecked = chk.checked;
       if(!isUnlocked()) chk.checked = !wantChecked;
       requireAuth(() => {
@@ -1992,7 +1973,6 @@ async function init(){
     const bgLogo = $('poster-bg-logo');
     const { own, opp } = mdOwnOpp(md);
 
-    // Hintergrund = IMMER das Logo des eigenen Vereins
     if(md.homeLogo){
       bgLogo.innerHTML = `<img src="${md.homeLogo}" alt="">`;
       bgLogo.style.display = 'grid';
@@ -2029,11 +2009,10 @@ async function init(){
       </div>`;
     };
 
-    // ✅ FIX: Poster-Platzierung korrekt nach H/A – Gegner nie als eigener Verein
     const ownName  = own || 'Dein Verein';
     const oppName  = opp || 'Gegner';
-    const ownLogo  = md.homeLogo;   // Logo Dein Verein
-    const oppLogo  = md.awayLogo;   // Logo Gegner
+    const ownLogo  = md.homeLogo;
+    const oppLogo  = md.awayLogo;
 
     const leftName  = md.isHome ? ownName : oppName;
     const rightName = md.isHome ? oppName : ownName;
@@ -2090,9 +2069,7 @@ async function init(){
     message('Kaderliste generiert!', true);
   });
 
-  // ===== POSTER HERUNTERLADEN =====
-  // ✅ FIX: Export immer in voller 1080×1080-Qualität (auch am Handy!),
-  // indem ein unsichtbarer Klon in Desktop-Größe gerendert wird.
+  // ===== POSTER HERUNTERLADEN (Mobile-Fix) =====
   $('download-poster').addEventListener('click', async () => {
     if($('poster-content').querySelector('.p-empty')){
       message('Bitte zuerst die Kaderliste generieren.');
@@ -2100,36 +2077,87 @@ async function init(){
     }
     const btn = $('download-poster');
     btn.disabled = true;
+    btn.innerHTML = '⏳ Wird erstellt...';
     let clone = null;
     try {
       clone = $('poster').cloneNode(true);
       clone.removeAttribute('id');
       clone.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
+      clone.removeAttribute('data-size');
+
       clone.style.cssText =
-        'position:fixed;left:-10000px;top:0;width:1080px;max-width:none;' +
-        'aspect-ratio:1/1;margin:0;border-radius:0;box-shadow:none;';
+        'position:fixed !important;' +
+        'left:0 !important;' +
+        'top:0 !important;' +
+        'z-index:-9999 !important;' +
+        'opacity:0 !important;' +
+        'pointer-events:none !important;' +
+        'width:1080px !important;' +
+        'height:1080px !important;' +
+        'min-width:1080px !important;' +
+        'max-width:none !important;' +
+        'aspect-ratio:1/1 !important;' +
+        'margin:0 !important;' +
+        'padding:0 !important;' +
+        'border-radius:0 !important;' +
+        'box-shadow:none !important;' +
+        'transform:none !important;' +
+        'scale:1 !important;' +
+        'overflow:hidden !important;';
+
       document.body.appendChild(clone);
-      if(document.fonts && document.fonts.ready) await document.fonts.ready;
+
+      if(document.fonts && document.fonts.ready){
+        await document.fonts.ready;
+      }
+      await new Promise(r => setTimeout(r, 100));
 
       const canvas = await html2canvas(clone, {
-        scale:2, useCORS:true, backgroundColor:'#0a0f0e',
-        logging:false, width:1080, height:1080
+        scale: 2,
+        useCORS: true,
+        backgroundColor: '#0a0f0e',
+        logging: false,
+        width: 1080,
+        height: 1080,
+        windowWidth: 1080,
+        windowHeight: 1080,
+        scrollX: 0,
+        scrollY: 0,
+        x: 0,
+        y: 0
       });
+
+      const blob = await new Promise(resolve =>
+        canvas.toBlob(resolve, 'image/png', 1.0)
+      );
+      if(!blob) throw new Error('Blob konnte nicht erstellt werden');
+
+      const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
+      link.href = url;
       link.download = `kader-spieltag-${
         currentMatchdayIndex !== null
           ? matchdays[currentMatchdayIndex].matchday
           : 'poster'
       }.png`;
-      link.href = canvas.toDataURL('image/png');
+      link.style.display = 'none';
+      document.body.appendChild(link);
       link.click();
+
+      setTimeout(() => {
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+      }, 200);
+
       message('Poster heruntergeladen!', true);
     } catch(e){
       console.error('Download Fehler:', e);
-      message('Download fehlgeschlagen.');
+      message('Download fehlgeschlagen: ' + e.message);
     } finally {
       if(clone) clone.remove();
       btn.disabled = false;
+      btn.innerHTML = '<i data-lucide="download"></i> PNG herunterladen';
+      iconize();
     }
   });
 
