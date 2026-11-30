@@ -1557,7 +1557,7 @@ async function init(){
     message('Kaderliste generiert!', true);
   });
 
-  // ===== POSTER HERUNTERLADEN (Range-Fehler Fix) =====
+  // ===== POSTER HERUNTERLADEN (Glas-Look bleibt im PNG erhalten) =====
 $('download-poster').addEventListener('click', async () => {
   if($('poster-content').querySelector('.p-empty')){
     message('Bitte zuerst die Kaderliste generieren.');
@@ -1575,8 +1575,6 @@ $('download-poster').addEventListener('click', async () => {
 
     const originalPoster = $('poster');
 
-    // ✅ FIX 1: visibility:hidden statt opacity:0
-    // → Layout bleibt erhalten, aber nichts ist sichtbar (kein "Popup")
     cloneContainer = document.createElement('div');
     cloneContainer.style.cssText =
       'position:fixed !important;' +
@@ -1593,8 +1591,7 @@ $('download-poster').addEventListener('click', async () => {
     const clone = originalPoster.cloneNode(true);
     clone.removeAttribute('id');
     clone.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
-    // ✅ FIX 2: data-size BEHALTEN (nicht entfernen!)
-    // Sonst fehlen die Textgrößen-Styles → Text wird abgeschnitten → Range-Bug
+    // data-size bleibt erhalten (Textgrößen gegen Range-Bug)
 
     clone.style.cssText =
       'width:1080px !important;' +
@@ -1613,32 +1610,48 @@ $('download-poster').addEventListener('click', async () => {
       'max-width:none !important;' +
       'min-width:1080px !important;';
 
-    // SVGs entfernen (verursachen Range-Fehler)
     clone.querySelectorAll('svg, [data-lucide]').forEach(svg => svg.remove());
 
-    // ✅ FIX 3: text-overflow:ellipsis → clip (HAUPTFIX gegen Range-Bug)
+    // Nur Text-Messung entschärfen – Glow/Schatten bleiben erhalten
     clone.querySelectorAll('*').forEach(el => {
-      el.style.textShadow = 'none';
-      el.style.filter = 'none';
-      el.style.backdropFilter = 'none';
-      el.style.webkitBackdropFilter = 'none';
       el.style.textOverflow = 'clip';
       el.style.webkitTextOverflow = 'clip';
+      // backdrop-filter rendert im Export nicht → wird durch Glas-Verlauf ersetzt
+      el.style.backdropFilter = 'none';
+      el.style.webkitBackdropFilter = 'none';
     });
 
-    // ✅ FIX 4: Spieler-Namen dürfen umbrechen statt abgeschnitten zu werden
     clone.querySelectorAll('.p-name').forEach(el => {
       el.style.whiteSpace = 'normal';
       el.style.wordBreak = 'break-word';
       el.style.overflow = 'visible';
       el.style.textOverflow = 'clip';
     });
-
-    // ✅ FIX 5: Team-Namen auch
     clone.querySelectorAll('.p-team-name').forEach(el => {
       el.style.whiteSpace = 'normal';
       el.style.wordBreak = 'break-word';
       el.style.overflow = 'visible';
+    });
+
+    // Glas-Flächen: Sheen-Verlauf ersetzt den Blur (rendert zuverlässig im PNG)
+    clone.querySelectorAll('.p-logo, .p-match-info, .p-row').forEach(el => {
+      el.style.backgroundImage =
+        'linear-gradient(135deg, rgba(255,255,255,0.13) 0%, rgba(255,255,255,0.04) 45%, rgba(33,166,122,0.08) 100%)';
+    });
+
+    // Logo-Glow über box-shadow (rendert immer, auch ohne CSS-filter)
+    clone.querySelectorAll('.p-logo').forEach(el => {
+      el.style.boxShadow =
+        '0 0 30px rgba(33,166,122,0.35), 0 0 60px rgba(33,166,122,0.18), inset 0 0 22px rgba(33,166,122,0.14)';
+    });
+
+    // Titel- und Nummern-Leuchten explizit setzen
+    clone.querySelectorAll('.p-title').forEach(el => {
+      el.style.textShadow =
+        '0 0 20px rgba(33,166,122,0.6), 0 0 40px rgba(33,166,122,0.4), 0 0 60px rgba(33,166,122,0.2)';
+    });
+    clone.querySelectorAll('.p-num').forEach(el => {
+      el.style.textShadow = '0 0 15px rgba(33,166,122,0.5)';
     });
 
     cloneContainer.appendChild(clone);
@@ -1653,7 +1666,6 @@ $('download-poster').addEventListener('click', async () => {
       backgroundColor: '#0a0f0e',
       cacheBust: true,
       skipFonts: false,
-      // ✅ FIX 6: Problematische Nodes komplett skippen
       filter: (node) => {
         if(node.tagName === 'svg' || node.tagName === 'SVG') return false;
         if(node.nodeType === 3 && /🏆|★/.test(node.textContent)) return false;
