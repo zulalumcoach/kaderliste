@@ -2018,8 +2018,8 @@ async function init(){
     const rightName = md.isHome ? oppName : ownName;
     const leftLogo  = md.isHome ? ownLogo : oppLogo;
     const rightLogo = md.isHome ? oppLogo : ownLogo;
-    const leftTag   = md.isHome ? 'Heim' : 'Gast';
-    const rightTag  = md.isHome ? 'Gast' : 'Heim';
+    const leftTag   = 'Heim';
+    const rightTag  = 'Gast';
 
     const logoHtml = (src, name) => src
       ? `<img src="${src}" alt="${escapeHtml(name)}">`
@@ -2069,98 +2069,121 @@ async function init(){
     message('Kaderliste generiert!', true);
   });
 
-  // ===== POSTER HERUNTERLADEN (Mobile-Fix) =====
-  $('download-poster').addEventListener('click', async () => {
-    if($('poster-content').querySelector('.p-empty')){
-      message('Bitte zuerst die Kaderliste generieren.');
-      return;
+ // ===== POSTER HERUNTERLADEN (Mobile-Fix mit Fallback) =====
+$('download-poster').addEventListener('click', async () => {
+  if($('poster-content').querySelector('.p-empty')){
+    message('Bitte zuerst die Kaderliste generieren.');
+    return;
+  }
+  const btn = $('download-poster');
+  btn.disabled = true;
+  btn.innerHTML = '⏳ Wird erstellt...';
+  let clone = null;
+  try {
+    // Prüfe ob html2canvas geladen ist
+    if(typeof html2canvas === 'undefined'){
+      throw new Error('html2canvas nicht geladen. Seite neu laden.');
     }
-    const btn = $('download-poster');
-    btn.disabled = true;
-    btn.innerHTML = '⏳ Wird erstellt...';
-    let clone = null;
+
+    clone = $('poster').cloneNode(true);
+    clone.removeAttribute('id');
+    clone.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
+    clone.removeAttribute('data-size');
+
+    // Mobile-kompatibles Positioning
+    clone.style.cssText =
+      'position:fixed !important;' +
+      'left:0 !important;' +
+      'top:0 !important;' +
+      'z-index:-9999 !important;' +
+      'opacity:0 !important;' +
+      'pointer-events:none !important;' +
+      'width:1080px !important;' +
+      'height:1080px !important;' +
+      'min-width:1080px !important;' +
+      'max-width:none !important;' +
+      'aspect-ratio:1/1 !important;' +
+      'margin:0 !important;' +
+      'padding:0 !important;' +
+      'border-radius:0 !important;' +
+      'box-shadow:none !important;' +
+      'transform:none !important;' +
+      'scale:1 !important;' +
+      'overflow:hidden !important;';
+
+    document.body.appendChild(clone);
+
+    // Warte auf Fonts
+    if(document.fonts && document.fonts.ready){
+      await document.fonts.ready;
+    }
+    await new Promise(r => setTimeout(r, 150));
+
+    console.log('Starte html2canvas...');
+    const canvas = await html2canvas(clone, {
+      scale: 2,
+      useCORS: true,
+      backgroundColor: '#0a0f0e',
+      logging: false,
+      width: 1080,
+      height: 1080,
+      windowWidth: 1080,
+      windowHeight: 1080,
+      scrollX: 0,
+      scrollY: 0,
+      x: 0,
+      y: 0
+    });
+
+    console.log('Canvas erstellt:', canvas.width, 'x', canvas.height);
+
+    // ✅ FIX: Versuche zuerst toBlob(), dann Fallback auf toDataURL()
+    let downloadUrl = null;
     try {
-      clone = $('poster').cloneNode(true);
-      clone.removeAttribute('id');
-      clone.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
-      clone.removeAttribute('data-size');
-
-      clone.style.cssText =
-        'position:fixed !important;' +
-        'left:0 !important;' +
-        'top:0 !important;' +
-        'z-index:-9999 !important;' +
-        'opacity:0 !important;' +
-        'pointer-events:none !important;' +
-        'width:1080px !important;' +
-        'height:1080px !important;' +
-        'min-width:1080px !important;' +
-        'max-width:none !important;' +
-        'aspect-ratio:1/1 !important;' +
-        'margin:0 !important;' +
-        'padding:0 !important;' +
-        'border-radius:0 !important;' +
-        'box-shadow:none !important;' +
-        'transform:none !important;' +
-        'scale:1 !important;' +
-        'overflow:hidden !important;';
-
-      document.body.appendChild(clone);
-
-      if(document.fonts && document.fonts.ready){
-        await document.fonts.ready;
-      }
-      await new Promise(r => setTimeout(r, 100));
-
-      const canvas = await html2canvas(clone, {
-        scale: 2,
-        useCORS: true,
-        backgroundColor: '#0a0f0e',
-        logging: false,
-        width: 1080,
-        height: 1080,
-        windowWidth: 1080,
-        windowHeight: 1080,
-        scrollX: 0,
-        scrollY: 0,
-        x: 0,
-        y: 0
+      const blob = await new Promise((resolve, reject) => {
+        canvas.toBlob((blob) => {
+          if(blob) resolve(blob);
+          else reject(new Error('Blob-Erstellung fehlgeschlagen'));
+        }, 'image/png', 1.0);
       });
-
-      const blob = await new Promise(resolve =>
-        canvas.toBlob(resolve, 'image/png', 1.0)
-      );
-      if(!blob) throw new Error('Blob konnte nicht erstellt werden');
-
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = `kader-spieltag-${
-        currentMatchdayIndex !== null
-          ? matchdays[currentMatchdayIndex].matchday
-          : 'poster'
-      }.png`;
-      link.style.display = 'none';
-      document.body.appendChild(link);
-      link.click();
-
-      setTimeout(() => {
-        document.body.removeChild(link);
-        URL.revokeObjectURL(url);
-      }, 200);
-
-      message('Poster heruntergeladen!', true);
-    } catch(e){
-      console.error('Download Fehler:', e);
-      message('Download fehlgeschlagen: ' + e.message);
-    } finally {
-      if(clone) clone.remove();
-      btn.disabled = false;
-      btn.innerHTML = '<i data-lucide="download"></i> PNG herunterladen';
-      iconize();
+      downloadUrl = URL.createObjectURL(blob);
+      console.log('Blob erstellt:', blob.size, 'Bytes');
+    } catch(e) {
+      console.warn('Blob-Fehler, versuche toDataURL-Fallback:', e);
+      downloadUrl = canvas.toDataURL('image/png');
     }
-  });
 
+    // Download auslösen
+    const link = document.createElement('a');
+    link.href = downloadUrl;
+    link.download = `kader-spieltag-${
+      currentMatchdayIndex !== null
+        ? matchdays[currentMatchdayIndex].matchday
+        : 'poster'
+    }.png`;
+    link.style.display = 'none';
+    document.body.appendChild(link);
+    link.click();
+
+    // Cleanup
+    setTimeout(() => {
+      document.body.removeChild(link);
+      if(downloadUrl.startsWith('blob:')){
+        URL.revokeObjectURL(downloadUrl);
+      }
+    }, 300);
+
+    message('Poster heruntergeladen!', true);
+  } catch(e){
+    console.error('Download Fehler:', e);
+    message('Download fehlgeschlagen: ' + e.message);
+  } finally {
+    if(clone) clone.remove();
+    btn.disabled = false;
+    btn.innerHTML = '<i data-lucide="download"></i> PNG herunterladen';
+    iconize();
+  }
+});
 } // ← Ende init()
 
 // ===== START =====
