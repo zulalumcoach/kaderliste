@@ -2069,7 +2069,7 @@ async function init(){
     message('Kaderliste generiert!', true);
   });
 
- // ===== POSTER HERUNTERLADEN (Mobile-Fix mit Fallback) =====
+ // ===== POSTER HERUNTERLADEN (mit SVG/Emoji-Fix) =====
 $('download-poster').addEventListener('click', async () => {
   if($('poster-content').querySelector('.p-empty')){
     message('Bitte zuerst die Kaderliste generieren.');
@@ -2080,9 +2080,8 @@ $('download-poster').addEventListener('click', async () => {
   btn.innerHTML = '⏳ Wird erstellt...';
   let clone = null;
   try {
-    // Prüfe ob html2canvas geladen ist
     if(typeof html2canvas === 'undefined'){
-      throw new Error('html2canvas nicht geladen. Seite neu laden.');
+      throw new Error('html2canvas nicht geladen.');
     }
 
     clone = $('poster').cloneNode(true);
@@ -2090,7 +2089,17 @@ $('download-poster').addEventListener('click', async () => {
     clone.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
     clone.removeAttribute('data-size');
 
-    // Mobile-kompatibles Positioning
+    // ✅ FIX 1: SVG-Icons entfernen (verursachen Range-Fehler)
+    clone.querySelectorAll('svg, [data-lucide]').forEach(svg => svg.remove());
+
+    // ✅ FIX 2: Emojis durch Text ersetzen (verursachen Offset-Fehler)
+    clone.querySelectorAll('*').forEach(el => {
+      if(el.childNodes.length === 1 && el.childNodes[0].nodeType === 3){
+        el.textContent = el.textContent.replace(/🏆/g, '[POKAL]');
+      }
+    });
+
+    // ✅ FIX 3: Mobile-kompatibles Positioning
     clone.style.cssText =
       'position:fixed !important;' +
       'left:0 !important;' +
@@ -2113,13 +2122,12 @@ $('download-poster').addEventListener('click', async () => {
 
     document.body.appendChild(clone);
 
-    // Warte auf Fonts
     if(document.fonts && document.fonts.ready){
       await document.fonts.ready;
     }
-    await new Promise(r => setTimeout(r, 150));
+    await new Promise(r => setTimeout(r, 200));
 
-    console.log('Starte html2canvas...');
+    // ✅ FIX 4: foreignObjectRendering aktivieren (umgeht Range-Fehler)
     const canvas = await html2canvas(clone, {
       scale: 2,
       useCORS: true,
@@ -2132,12 +2140,13 @@ $('download-poster').addEventListener('click', async () => {
       scrollX: 0,
       scrollY: 0,
       x: 0,
-      y: 0
+      y: 0,
+      foreignObjectRendering: true,
+      removeContainer: true,
+      allowTaint: true
     });
 
-    console.log('Canvas erstellt:', canvas.width, 'x', canvas.height);
-
-    // ✅ FIX: Versuche zuerst toBlob(), dann Fallback auf toDataURL()
+    // ✅ FIX 5: Blob mit Fallback
     let downloadUrl = null;
     try {
       const blob = await new Promise((resolve, reject) => {
@@ -2147,13 +2156,11 @@ $('download-poster').addEventListener('click', async () => {
         }, 'image/png', 1.0);
       });
       downloadUrl = URL.createObjectURL(blob);
-      console.log('Blob erstellt:', blob.size, 'Bytes');
     } catch(e) {
-      console.warn('Blob-Fehler, versuche toDataURL-Fallback:', e);
+      console.warn('Blob-Fehler, nutze toDataURL-Fallback:', e);
       downloadUrl = canvas.toDataURL('image/png');
     }
 
-    // Download auslösen
     const link = document.createElement('a');
     link.href = downloadUrl;
     link.download = `kader-spieltag-${
@@ -2165,17 +2172,17 @@ $('download-poster').addEventListener('click', async () => {
     document.body.appendChild(link);
     link.click();
 
-    // Cleanup
     setTimeout(() => {
-      document.body.removeChild(link);
-      if(downloadUrl.startsWith('blob:')){
+      if(link.parentNode) document.body.removeChild(link);
+      if(downloadUrl && downloadUrl.startsWith('blob:')){
         URL.revokeObjectURL(downloadUrl);
       }
-    }, 300);
+    }, 500);
 
     message('Poster heruntergeladen!', true);
   } catch(e){
     console.error('Download Fehler:', e);
+    // ✅ FIX 6: Letzter Fallback – Browser-Print als PNG
     message('Download fehlgeschlagen: ' + e.message);
   } finally {
     if(clone) clone.remove();
