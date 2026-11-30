@@ -9,6 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/lucide@0.577.0/dist/umd/lucide.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>
 <style>
 :root{--navy:#142b38;--muted:#71828a;--green:#21a67a;--line:#e5eceb;--bg:#f5f8f7;--white:#fff;--red:#c44d4d;--yellow:#b77712;--glass-bg:rgba(255,255,255,0.08);--glass-border:rgba(255,255,255,0.15);--glass-shadow:0 8px 32px rgba(0,0,0,0.3)}
 *{box-sizing:border-box}
@@ -1142,10 +1143,44 @@ async function init(){
   const result = await window.dataSdk.init();
   ready = result.isOk;
   if(ready){
-    const mdResult = await window.dataSdk.loadMatchdays();
-    if(mdResult.isOk && mdResult.data){ matchdays = mdResult.data; console.log('Matchdays aus Firebase geladen ✅'); }
-    else { console.log('Keine Matchdays in Firebase'); }
+  const mdResult = await window.dataSdk.loadMatchdays();
+  if(mdResult.isOk && mdResult.data){
+    matchdays = mdResult.data;
+    // ✅ FIX: Alte Daten migrieren (homeLogo/awayLogo → ownLogo/oppLogo)
+    let needsMigration = false;
+    matchdays.forEach(md => {
+      // ownLogo/oppLogo fehlen, aber homeLogo/awayLogo existieren
+      if(!md.ownLogo && !md.oppLogo && (md.homeLogo || md.awayLogo)){
+        if(md.isHome){
+          md.ownLogo = md.homeLogo || '';
+          md.oppLogo = md.awayLogo || '';
+        } else {
+          md.ownLogo = md.awayLogo || '';
+          md.oppLogo = md.homeLogo || '';
+        }
+        needsMigration = true;
+      }
+      // own/opponent fehlen, aber home/away existieren
+      if(!md.own && !md.opponent && (md.home || md.away)){
+        if(md.isHome){
+          md.own = md.home || '';
+          md.opponent = md.away || '';
+        } else {
+          md.own = md.away || '';
+          md.opponent = md.home || '';
+        }
+        needsMigration = true;
+      }
+    });
+    if(needsMigration){
+      await saveMatchdays();
+      console.log('✅ Alte Logo-Daten migriert');
+    }
+    console.log('Matchdays aus Firebase geladen ✅');
+  } else {
+    console.log('Keine Matchdays in Firebase');
   }
+}
   if(!ready) message('Firebase Verbindung fehlgeschlagen.');
 
   $('month-select').addEventListener('change', e => {
@@ -1485,100 +1520,112 @@ async function init(){
     message('Kaderliste generiert!', true);
   });
 
-  // ===== POSTER HERUNTERLADEN (Robuster Fix) =====
-  $('download-poster').addEventListener('click', async () => {
-    if($('poster-content').querySelector('.p-empty')){
-      message('Bitte zuerst die Kaderliste generieren.');
-      return;
+  // ===== POSTER HERUNTERLADEN (html-to-image statt html2canvas) =====
+$('download-poster').addEventListener('click', async () => {
+  if($('poster-content').querySelector('.p-empty')){
+    message('Bitte zuerst die Kaderliste generieren.');
+    return;
+  }
+  const btn = $('download-poster');
+  btn.disabled = true;
+  btn.innerHTML = '⏳ Wird erstellt...';
+  let cloneContainer = null;
+
+  try {
+    if(typeof htmlToImage === 'undefined'){
+      throw new Error('html-to-image nicht geladen. Seite neu laden (F5).');
     }
-    const btn = $('download-poster');
-    btn.disabled = true;
-    btn.innerHTML = '⏳ Wird erstellt...';
-    let cloneContainer = null;
 
-    try {
-      if(typeof html2canvas === 'undefined'){ throw new Error('html2canvas nicht geladen.'); }
+    const originalPoster = $('poster');
 
-      const originalPoster = $('poster');
+    // Container für Klon
+    cloneContainer = document.createElement('div');
+    cloneContainer.style.cssText =
+      'position:fixed !important;' +
+      'left:0 !important;' +
+      'top:0 !important;' +
+      'width:1080px !important;' +
+      'height:1080px !important;' +
+      'z-index:99999 !important;' +
+      'pointer-events:none !important;' +
+      'overflow:hidden !important;' +
+      'opacity:0 !important;';
+    document.body.appendChild(cloneContainer);
 
-      // ✅ Container für den Klon erstellen
-      cloneContainer = document.createElement('div');
-      cloneContainer.style.cssText =
-        'position:fixed !important;' +
-        'left:0 !important;' +
-        'top:0 !important;' +
-        'width:1080px !important;' +
-        'height:1080px !important;' +
-        'z-index:99999 !important;' +
-        'pointer-events:none !important;' +
-        'overflow:hidden !important;';
-      document.body.appendChild(cloneContainer);
+    const clone = originalPoster.cloneNode(true);
+    clone.removeAttribute('id');
+    clone.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
+    clone.removeAttribute('data-size');
 
-      const clone = originalPoster.cloneNode(true);
-      clone.removeAttribute('id');
-      clone.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
-      clone.removeAttribute('data-size');
+    clone.style.cssText =
+      'width:1080px !important;' +
+      'height:1080px !important;' +
+      'position:absolute !important;' +
+      'left:0 !important;' +
+      'top:0 !important;' +
+      'margin:0 !important;' +
+      'padding:0 !important;' +
+      'border-radius:0 !important;' +
+      'box-shadow:none !important;' +
+      'transform:none !important;' +
+      'aspect-ratio:auto !important;' +
+      'display:block !important;' +
+      'opacity:1 !important;';
 
-      clone.style.cssText =
-        'width:1080px !important;' +
-        'height:1080px !important;' +
-        'position:absolute !important;' +
-        'left:0 !important;' +
-        'top:0 !important;' +
-        'margin:0 !important;' +
-        'padding:0 !important;' +
-        'border-radius:0 !important;' +
-        'box-shadow:none !important;' +
-        'transform:none !important;' +
-        'scale:1 !important;' +
-        'aspect-ratio:auto !important;' +
-        'display:block !important;';
+    // ✅ FIX: Problematische Elemente entfernen
+    clone.querySelectorAll('svg, [data-lucide]').forEach(svg => svg.remove());
 
-      // SVGs entfernen
-      clone.querySelectorAll('svg, [data-lucide]').forEach(svg => svg.remove());
+    // ✅ FIX: text-shadow und filter entfernen (Range-Fehler-Quelle)
+    clone.querySelectorAll('*').forEach(el => {
+      el.style.textShadow = 'none';
+      el.style.filter = 'none';
+      el.style.backdropFilter = 'none';
+      el.style.webkitBackdropFilter = 'none';
+    });
 
-      cloneContainer.appendChild(clone);
+    // ✅ FIX: Pseudo-Elemente deaktivieren
+    const styleFix = document.createElement('style');
+    styleFix.textContent = '*::before,*::after{display:none !important;content:"" !important;}';
+    clone.appendChild(styleFix);
 
-      if(document.fonts && document.fonts.ready){ await document.fonts.ready; }
-      await new Promise(r => setTimeout(r, 500));
+    // ✅ FIX: ★ durch Text ersetzen
+    clone.querySelectorAll('.p-trophy').forEach(el => { el.textContent = ''; });
 
-      console.log('Clone-Größe:', clone.offsetWidth, 'x', clone.offsetHeight);
+    cloneContainer.appendChild(clone);
 
-      const canvas = await html2canvas(clone, {
-        scale: 2,
-        useCORS: true,
-        backgroundColor: '#0a0f0e',
-        logging: false,
-        width: 1080,
-        height: 1080,
-        windowWidth: 1080,
-        windowHeight: 1080,
-        scrollX: 0,
-        scrollY: 0,
-        x: 0,
-        y: 0,
-        foreignObjectRendering: false,
-        allowTaint: true
-      });
+    if(document.fonts && document.fonts.ready){ await document.fonts.ready; }
+    await new Promise(r => setTimeout(r, 300));
 
-      console.log('Canvas erstellt:', canvas.width, 'x', canvas.height);
+    // ✅ html-to-image statt html2canvas
+    const dataUrl = await htmlToImage.toPng(clone, {
+      width: 1080,
+      height: 1080,
+      pixelRatio: 2,
+      backgroundColor: '#0a0f0e',
+      cacheBust: true,
+      skipFonts: false,
+      style: {
+        transform: 'scale(1)',
+        transformOrigin: 'top left'
+      }
+    });
 
-      const link = document.createElement('a');
-      link.download = `kader-spieltag-${currentMatchdayIndex !== null ? matchdays[currentMatchdayIndex].matchday : 'poster'}.png`;
-      link.href = canvas.toDataURL('image/png', 1.0);
-      link.click();
+    const link = document.createElement('a');
+    link.download = `kader-spieltag-${currentMatchdayIndex !== null ? matchdays[currentMatchdayIndex].matchday : 'poster'}.png`;
+    link.href = dataUrl;
+    link.click();
 
-      message('Poster heruntergeladen!', true);
-    } catch(e){
-      console.error('Download Fehler:', e);
-      message('Download fehlgeschlagen: ' + e.message);
-    } finally {
-      if(cloneContainer) cloneContainer.remove();
-      btn.disabled = false;
-      btn.innerHTML = '<i data-lucide="download"></i> PNG herunterladen';
-      iconize();
-    }
-  });
+    message('Poster heruntergeladen!', true);
+  } catch(e){
+    console.error('Download Fehler:', e);
+    message('Download fehlgeschlagen: ' + e.message);
+  } finally {
+    if(cloneContainer) cloneContainer.remove();
+    btn.disabled = false;
+    btn.innerHTML = '<i data-lucide="download"></i> PNG herunterladen';
+    iconize();
+  }
+});
 
 } // ← Ende init()
 
