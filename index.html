@@ -1799,7 +1799,7 @@ async function init(){
     message('Kaderliste generiert!', true);
   });
 
-  // ===== POSTER HERUNTERLADEN (FIX: sichtbar aber außerhalb) =====
+  // ===== POSTER HERUNTERLADEN (Robuster Fix) =====
 $('download-poster').addEventListener('click', async () => {
   if($('poster-content').querySelector('.p-empty')){
     message('Bitte zuerst die Kaderliste generieren.');
@@ -1814,31 +1814,31 @@ $('download-poster').addEventListener('click', async () => {
       throw new Error('html2canvas nicht geladen.');
     }
 
-    clone = $('poster').cloneNode(true);
+    // Original-Poster kurz verstecken, damit Klon darüber liegt
+    const originalPoster = $('poster');
+    const originalDisplay = originalPoster.style.display;
+    originalPoster.style.visibility = 'hidden';
+
+    clone = originalPoster.cloneNode(true);
     clone.removeAttribute('id');
     clone.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
     clone.removeAttribute('data-size');
 
-    // ✅ FIX: SVG-Icons entfernen
+    // SVG-Icons entfernen (verursachen Range-Fehler)
     clone.querySelectorAll('svg, [data-lucide]').forEach(svg => svg.remove());
 
-    // ✅ FIX: Emojis ersetzen
-    clone.querySelectorAll('*').forEach(el => {
-      if(el.childNodes.length === 1 && el.childNodes[0].nodeType === 3){
-        el.textContent = el.textContent.replace(/🏆/g, '★');
-      }
-    });
-
-    // ✅ FIX: Sichtbar aber weit links außerhalb des Viewports
+    // ✅ FIX: Klon ÜBER dem Original positionieren
+    // opacity:0.01 (NICHT 0!) - html2canvas rendert das, aber es ist unsichtbar
     clone.style.cssText =
       'position:absolute !important;' +
-      'left:-9999px !important;' +
+      'left:0 !important;' +
       'top:0 !important;' +
       'width:1080px !important;' +
       'height:1080px !important;' +
       'min-width:1080px !important;' +
       'max-width:none !important;' +
-      'aspect-ratio:1/1 !important;' +
+      'min-height:1080px !important;' +
+      'aspect-ratio:auto !important;' +
       'margin:0 !important;' +
       'padding:0 !important;' +
       'border-radius:0 !important;' +
@@ -1846,20 +1846,27 @@ $('download-poster').addEventListener('click', async () => {
       'transform:none !important;' +
       'scale:1 !important;' +
       'overflow:hidden !important;' +
-      'z-index:99999 !important;';
+      'z-index:99999 !important;' +
+      'opacity:0.01 !important;' +
+      'pointer-events:none !important;' +
+      'display:block !important;';
 
     document.body.appendChild(clone);
 
+    // Warten bis Fonts geladen sind
     if(document.fonts && document.fonts.ready){
       await document.fonts.ready;
     }
-    await new Promise(r => setTimeout(r, 300));
+    // Längere Wartezeit für Mobile
+    await new Promise(r => setTimeout(r, 500));
+
+    console.log('Starte html2canvas mit Clone-Größe:', clone.offsetWidth, 'x', clone.offsetHeight);
 
     const canvas = await html2canvas(clone, {
       scale: 2,
       useCORS: true,
       backgroundColor: '#0a0f0e',
-      logging: false,
+      logging: true,
       width: 1080,
       height: 1080,
       windowWidth: 1080,
@@ -1870,31 +1877,32 @@ $('download-poster').addEventListener('click', async () => {
       y: 0,
       foreignObjectRendering: false,
       removeContainer: true,
-      allowTaint: true
+      allowTaint: true,
+      // ✅ FIX: Explizite Optionen für Mobile
+      onclone: function(clonedDoc) {
+        console.log('Clone erfolgreich erstellt');
+      }
     });
 
-    const blob = await new Promise((resolve, reject) => {
-      canvas.toBlob((blob) => {
-        if(blob) resolve(blob);
-        else reject(new Error('Blob-Erstellung fehlgeschlagen'));
-      }, 'image/png', 1.0);
-    });
+    console.log('Canvas erstellt:', canvas.width, 'x', canvas.height);
 
-    const url = URL.createObjectURL(blob);
+    // Original wieder sichtbar machen
+    originalPoster.style.visibility = originalDisplay;
+
+    // Download
     const link = document.createElement('a');
-    link.href = url;
     link.download = `kader-spieltag-${
       currentMatchdayIndex !== null
         ? matchdays[currentMatchdayIndex].matchday
         : 'poster'
     }.png`;
+    link.href = canvas.toDataURL('image/png', 1.0);
     link.style.display = 'none';
     document.body.appendChild(link);
     link.click();
 
     setTimeout(() => {
       if(link.parentNode) document.body.removeChild(link);
-      URL.revokeObjectURL(url);
     }, 500);
 
     message('Poster heruntergeladen!', true);
